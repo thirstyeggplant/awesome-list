@@ -294,5 +294,109 @@
     "subcategory": null,
     "nameInIndex": "Forum Ventures",
     "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-free-ai-tools",
+    "category": "Miscellaneous",
+    "subcategory": null,
+    "nameInIndex": "Free AI Tools",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-remote-jobs",
+    "category": "Work",
+    "subcategory": null,
+    "nameInIndex": "Remote Jobs",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-free-courses-with-certificates",
+    "category": "Learn",
+    "subcategory": null,
+    "nameInIndex": "Free Courses with Certificates",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-side-hustles",
+    "category": "Work",
+    "subcategory": null,
+    "nameInIndex": "Side Hustles",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-scholarships-and-student-discounts",
+    "category": "Learn",
+    "subcategory": null,
+    "nameInIndex": "Scholarships and Student Discounts",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-free-resume-builders",
+    "category": "Work",
+    "subcategory": null,
+    "nameInIndex": "Free Resume Builders",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-travel-deals",
+    "category": "Miscellaneous",
+    "subcategory": null,
+    "nameInIndex": "Travel Deals",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-coupons-and-cashback",
+    "category": "Miscellaneous",
+    "subcategory": null,
+    "nameInIndex": "Coupons and Cashback",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-free-stock-assets",
+    "category": "Media",
+    "subcategory": null,
+    "nameInIndex": "Free Stock Photos, Fonts and Icons",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-photoshop-alternatives",
+    "category": "Media",
+    "subcategory": null,
+    "nameInIndex": "Photoshop Alternatives",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-notion-alternatives",
+    "category": "Work",
+    "subcategory": null,
+    "nameInIndex": "Notion Alternatives",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-microsoft-office-alternatives",
+    "category": "Work",
+    "subcategory": null,
+    "nameInIndex": "Microsoft Office Alternatives",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-canva-alternatives",
+    "category": "Media",
+    "subcategory": null,
+    "nameInIndex": "Canva Alternatives",
+    "sourceDescription": null
   }
 ]
