@@ -10,9 +10,13 @@ import { readFileSync } from 'node:fs';
 import { Loc } from '../src/site/i18n/loc.js';
 
 async function page(origin: string, path: string): Promise<string> {
-  const r = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(20_000) });
-  if (!r.ok) throw new Error(`${path}: ${r.status}`);
-  return r.text();
+  // A page is tried for two minutes: just after a deploy, a read from a replica that is not ready answers 500.
+  for (let i = 1; ; i++) {
+    const r = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(20_000) });
+    if (r.ok) return r.text();
+    if (i === 12) throw new Error(`${path}: ${r.status}`);
+    await new Promise((done) => setTimeout(done, 10_000));
+  }
 }
 
 async function main(): Promise<void> {
