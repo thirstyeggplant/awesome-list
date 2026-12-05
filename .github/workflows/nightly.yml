@@ -133,6 +133,9 @@ jobs:
             "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/$DATABASE_ID" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' \
             --data '{"read_replication": {"mode": "auto"}}' | jq -e '.success' > /dev/null
+          # Replicas of a database made a minute ago are not all ready at once: a page read from one that is
+          # not answers 500. Give them time before the Worker is pointed at this database.
+          sleep 90
 
       - name: Write wrangler.deploy.json
         if: steps.live.outputs.same == 'false'
@@ -152,13 +155,21 @@ jobs:
       - name: Smoke test
         if: steps.live.outputs.same == 'false'
         run: |
-          ok() { curl -fsS --max-time 20 -o /dev/null "$SITE_ORIGIN$1"; }
+          # A page is tried for two minutes before it counts as failed: see the step that switches replication on.
+          ok() {
+            for i in $(seq 1 12); do
+              if curl -fsS --max-time 20 -o /dev/null "$SITE_ORIGIN$1"; then return 0; fi
+              sleep 10
+            done
+            echo "::error::$1 does not answer"; return 1
+          }
           for i in $(seq 1 12); do
             if [ "$(curl -fsS --max-time 20 "$SITE_ORIGIN/healthz" || true)" = "ok $BUILD" ]; then break; fi
             if [ "$i" = 12 ]; then echo "::error::/healthz does not say ok $BUILD"; exit 1; fi
             sleep 10
           done
-          ok / && ok '/items?lang=go'
+          ok /
+          ok '/items?lang=go'
           # The languages: numbers, plurals and lang as Node makes them, which shows the runtime has ICU data for them.
           pnpm exec tsx scripts/smoke-languages.ts "$SITE_ORIGIN"
 
