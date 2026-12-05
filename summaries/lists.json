@@ -2387,6 +2387,10 @@
     "summary": "An unofficial guide to Betaworks: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-canva-alternatives": {
+    "summary": "Programs to use in place of Canva: template tools, design programs, chart makers, and photo and video tools.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-capital-factory": {
     "summary": "An unofficial guide to Capital Factory: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
@@ -2401,6 +2405,10 @@
   },
   "thirstyeggplant/awesome-church": {
     "summary": "For churchgoers and church staff: the Bible online, finding a congregation, prayer, hymns, free study and church software.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-coupons-and-cashback": {
+    "summary": "Cashback sites, coupon codes, deal communities, grocery apps and price history, with sections by country.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-creative-destruction-lab": {
@@ -2431,6 +2439,22 @@
     "summary": "An unofficial guide to Founder Institute: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-free-ai-tools": {
+    "summary": "AI tools with a useful free plan: chat assistants, image, video and voice makers, coding helpers, local models.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-free-courses-with-certificates": {
+    "summary": "Free online courses, sorted by whether the certificate at the end is free too.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-free-resume-builders": {
+    "summary": "Resume builders with a free download, templates, checkers and advice from people who hire.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-free-stock-assets": {
+    "summary": "Photographs, video, illustrations, icons, fonts, music and 3D models that are free to use, with their licences.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-free-stuff": {
     "summary": "Free and legal things: goods given away nearby, books, courses, films, software, games, food help and days out.",
     "sourceHash": ""
@@ -2451,6 +2475,18 @@
     "summary": "An unofficial guide to MEST Africa: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-microsoft-office-alternatives": {
+    "summary": "Free office suites, browser suites and single replacements for Word, Excel, PowerPoint, Outlook and Visio.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-notion-alternatives": {
+    "summary": "Programs to use in place of Notion: local notes, open-source workspaces, team wikis, outliners and databases.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-photoshop-alternatives": {
+    "summary": "Programs to use in place of Photoshop: free and open-source editors, browser editors and paid ones bought once.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-plug-and-play": {
     "summary": "An unofficial guide to Plug and Play: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
@@ -2459,12 +2495,24 @@
     "summary": "Where to look before buying: publications that test products, measured reviews, price histories, recalls and owners' communities.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-remote-jobs": {
+    "summary": "Where to find remote work: job boards, freelance marketplaces, companies that hire remotely, pay data and scam warnings.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-scholarships-and-student-discounts": {
+    "summary": "Scholarship searches, government aid, international awards, student discounts on software and services, and free textbooks.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-seedcamp": {
     "summary": "An unofficial guide to Seedcamp: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-seedstars": {
     "summary": "An unofficial guide to Seedstars: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-side-hustles": {
+    "summary": "Places to earn beside a job: freelancing, gigs, selling, renting, teaching and small tasks, with tax pages.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-software-alternatives": {
@@ -2505,6 +2553,10 @@
   },
   "thirstyeggplant/awesome-techstars": {
     "summary": "An unofficial guide to Techstars: its accelerators, Startup Weekend, mentoring, and its founders' books and blogs.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-travel-deals": {
+    "summary": "Travelling for less: flight searches, fare alerts, cheap stays, trains and buses, costs by place and passenger rights.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-y-combinator": {
