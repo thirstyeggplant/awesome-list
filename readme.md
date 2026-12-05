@@ -10,7 +10,7 @@ Share: [X](https://x.com/intent/post?text=Shelf%3A%20every%20awesome%20list%20an
 
 ## What the pipeline does
 
-1. Gets the lists to read from a source. The first source is the index of lists at github.com/sindresorhus/awesome; more sources can be added later.
+1. Gets the lists to read from its sources. The first is the index of lists at github.com/sindresorhus/awesome; the second is `sources/more.json`, a file kept by hand that names lists the index does not, each with the category it is shown under.
 2. Looks up each list's repository on GitHub, to find its readme and the commit it is at.
 3. Downloads the readme from raw.githubusercontent.com and keeps it in `.cache/`, so a second run downloads only what changed.
 4. Parses the Markdown into a tree and reads the entries out of it: bullets, tables, a heading per entry, or a line per entry.
@@ -44,7 +44,7 @@ If you maintain a list and would rather it was not included, open an issue in th
 ## Not built yet
 
 - our own summaries of items (lists have theirs, in `summaries/lists.json`)
-- lists from sources other than the one index, up to about ten thousand
+- lists found by searching GitHub, up to about ten thousand (today: the one index and the hand-kept file)
 - readmes that are not Markdown, and lists spread over several files
 
 ## Licence

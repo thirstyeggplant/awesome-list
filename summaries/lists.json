@@ -2363,6 +2363,54 @@
     "summary": "Models, operating system images, tools, projects and community resources for the Raspberry Pi single-board computer.",
     "sourceHash": "25c06ae31286"
   },
+  "thirstyeggplant/awesome-500-global": {
+    "summary": "An unofficial guide to 500 Global, once 500 Startups: its accelerators, portfolio and ideas about growth.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-antler": {
+    "summary": "An unofficial guide to Antler: the residency for people without a co-founder, its locations, portfolio and guides.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-car-buying": {
+    "summary": "What to check before buying a car: value, history, safety, reliability, running costs, loans and buyers' rights.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-charity": {
+    "summary": "How to give well: charity evaluators, official registers, ways to give, tax rules and avoiding fraud.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-church": {
+    "summary": "For churchgoers and church staff: the Bible online, finding a congregation, prayer, hymns, free study and church software.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-credit-cards": {
+    "summary": "How credit cards work: regulators' guides, credit reports, comparison sites, rewards, help with debt and fraud.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-entrepreneur-first": {
+    "summary": "An unofficial guide to Entrepreneur First, which picks individuals before they have a company: programme, companies and writing.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-free-stuff": {
+    "summary": "Free and legal things: goods given away nearby, books, courses, films, software, games, food help and days out.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-product-reviews": {
+    "summary": "Where to look before buying: publications that test products, measured reviews, price histories, recalls and owners' communities.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-software-alternatives": {
+    "summary": "Directories for finding a replacement for a program or service, and the swaps people most often make.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-techstars": {
+    "summary": "An unofficial guide to Techstars: its accelerators, Startup Weekend, mentoring, and its founders' books and blogs.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-y-combinator": {
+    "summary": "An unofficial guide to Y Combinator: the programme, applying, its free teaching, its companies and its partners' essays.",
+    "sourceHash": ""
+  },
   "thomasbnt/awesome-web-monetization": {
     "summary": "Documentation, libraries and projects for Web Monetization, a proposed standard for paying websites from the browser.",
     "sourceHash": "515a5228e7d3"

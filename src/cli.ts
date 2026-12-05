@@ -7,6 +7,7 @@ import { writeDataset } from './output.js';
 import { loadOverrides } from './overrides.js';
 import { buildDataset, rootReadmeReader } from './pipeline.js';
 import { indexSource } from './sources/index-list.js';
+import { allOf, fileSource } from './sources/more-lists.js';
 import { loadSummaries } from './summaries.js';
 
 const USAGE = `Usage: pnpm build-data [options]
@@ -63,7 +64,7 @@ async function main(): Promise<void> {
 
   const data = await buildDataset(
     {
-      source: indexSource(rootReadmeReader(github, files)),
+      source: allOf(indexSource(rootReadmeReader(github, files)), fileSource()),
       github,
       files,
       override: (id) => overrides.get(id),
