@@ -2483,6 +2483,10 @@
     "summary": "Programs to use in place of Notion: local notes, open-source workspaces, team wikis, outliners and databases.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-parents-and-babies": {
+    "summary": "Trusted help for pregnancy and the first years: health guidance, feeding, sleep, safety, development and childcare.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-photoshop-alternatives": {
     "summary": "Programs to use in place of Photoshop: free and open-source editors, browser editors and paid ones bought once.",
     "sourceHash": ""
@@ -2493,6 +2497,74 @@
   },
   "thirstyeggplant/awesome-product-reviews": {
     "summary": "Where to look before buying: publications that test products, measured reviews, price histories, recalls and owners' communities.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-accountants": {
+    "summary": "Time-saving tools for accountants: ledgers, spreadsheets, practice management, receipt capture, payroll, reporting and official references.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-content-creators": {
+    "summary": "Time-saving tools for content creators: video editors, recording, sound, thumbnails, captions, usable music, scheduling and statistics.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-customer-support": {
+    "summary": "Time-saving tools for customer support: help desks, live chat, knowledge bases, saved replies, screen recordings and status pages.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-data-analysts": {
+    "summary": "Time-saving tools for data analysts: SQL clients and engines, notebooks, dashboards, charts, data cleaning and practice sites.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-designers": {
+    "summary": "Time-saving tools for designers: design programs, inspiration, colour and type helpers, icons, prototyping and guidelines.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-freelancers": {
+    "summary": "Time-saving tools for freelancers: invoices, contracts, proposals, time tracking, payments from abroad, scheduling and tax pages.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-lawyers": {
+    "summary": "Time-saving tools for lawyers: practice management, free and paid legal research, drafting, citations, contracts and timekeeping.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-marketers": {
+    "summary": "Time-saving tools for marketers: analytics, search research, email, social scheduling, landing pages, automation and competitor research.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-product-managers": {
+    "summary": "Time-saving tools for product managers: planning, product analytics, user research, feedback, whiteboards, experiments and reading.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-project-managers": {
+    "summary": "Time-saving tools for project managers: task boards, Gantt charts, whiteboards, time and capacity, scheduling and the standard guides.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-recruiters": {
+    "summary": "Time-saving tools for recruiters: applicant tracking, sourcing, assessments, interview notes, pay data and onboarding.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-researchers": {
+    "summary": "Time-saving tools for researchers: reference managers, paper search, writing, statistics, data sharing, surveys and figures.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-salespeople": {
+    "summary": "Time-saving tools for salespeople: customer records, prospecting, outreach, meeting notes, proposals, signatures and phones.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-software-engineers": {
+    "summary": "Time-saving tools for software engineers: editors, terminal helpers, Git and API clients, documentation, diagrams and AI assistants.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-students": {
+    "summary": "Time-saving tools for students: notes, flashcards, references, writing, focus, planning, mathematics and finding papers.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-teachers": {
+    "summary": "Time-saving tools for teachers: online classrooms, ready lessons, quizzes, levelled reading, grading and messages to families.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-productivity-tools-for-writers": {
+    "summary": "Time-saving tools for writers: manuscript programs, quiet editors, checkers, dictionaries, research keepers and places to publish.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-remote-jobs": {
