@@ -2367,8 +2367,28 @@
     "summary": "An unofficial guide to 500 Global, once 500 Startups: its accelerators, portfolio and ideas about growth.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-a16z-speedrun": {
+    "summary": "An unofficial guide to a16z speedrun: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-alchemist-accelerator": {
+    "summary": "An unofficial guide to Alchemist Accelerator: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-antler": {
     "summary": "An unofficial guide to Antler: the residency for people without a co-founder, its locations, portfolio and guides.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-berkeley-skydeck": {
+    "summary": "An unofficial guide to Berkeley SkyDeck: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-betaworks": {
+    "summary": "An unofficial guide to Betaworks: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-capital-factory": {
+    "summary": "An unofficial guide to Capital Factory: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-car-buying": {
@@ -2383,6 +2403,10 @@
     "summary": "For churchgoers and church staff: the Bible online, finding a congregation, prayer, hymns, free study and church software.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-creative-destruction-lab": {
+    "summary": "An unofficial guide to Creative Destruction Lab: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-credit-cards": {
     "summary": "How credit cards work: regulators' guides, credit reports, comparison sites, rewards, help with debt and fraud.",
     "sourceHash": ""
@@ -2391,16 +2415,92 @@
     "summary": "An unofficial guide to Entrepreneur First, which picks individuals before they have a company: programme, companies and writing.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-entrepreneurs-roundtable-accelerator": {
+    "summary": "An unofficial guide to Entrepreneurs Roundtable Accelerator: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-flat6labs": {
+    "summary": "An unofficial guide to Flat6Labs: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-forum-ventures": {
+    "summary": "An unofficial guide to Forum Ventures: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-founder-institute": {
+    "summary": "An unofficial guide to Founder Institute: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-free-stuff": {
     "summary": "Free and legal things: goods given away nearby, books, courses, films, software, games, food help and days out.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-gener8tor": {
+    "summary": "An unofficial guide to gener8tor: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-google-for-startups": {
+    "summary": "An unofficial guide to Google for Startups: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-iterative": {
+    "summary": "An unofficial guide to Iterative: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-mest-africa": {
+    "summary": "An unofficial guide to MEST Africa: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-plug-and-play": {
+    "summary": "An unofficial guide to Plug and Play: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-product-reviews": {
     "summary": "Where to look before buying: publications that test products, measured reviews, price histories, recalls and owners' communities.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-seedcamp": {
+    "summary": "An unofficial guide to Seedcamp: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-seedstars": {
+    "summary": "An unofficial guide to Seedstars: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-software-alternatives": {
     "summary": "Directories for finding a replacement for a program or service, and the swaps people most often make.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-sosv": {
+    "summary": "An unofficial guide to SOSV: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-south-park-commons": {
+    "summary": "An unofficial guide to South Park Commons: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-startmate": {
+    "summary": "An unofficial guide to Startmate: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-startup-wise-guys": {
+    "summary": "An unofficial guide to Startup Wise Guys: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-startupbootcamp": {
+    "summary": "An unofficial guide to Startupbootcamp: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-startx": {
+    "summary": "An unofficial guide to StartX: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-station-f": {
+    "summary": "An unofficial guide to Station F: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-surge": {
+    "summary": "An unofficial guide to Surge: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-techstars": {
