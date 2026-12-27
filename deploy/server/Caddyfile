@@ -1,0 +1,23 @@
+# The web server in front of the site's processes. setup.sh writes the list of ports into {$SHELF_UPSTREAMS}
+# and the names into {$SHELF_HOSTS} (/etc/shelf/caddy.env).
+#
+# The certificate: Cloudflare stands in front and is the only caller, so the certificate is one Cloudflare made
+# for this origin (docs/server.md), at /etc/shelf/origin.pem and /etc/shelf/origin.key.
+{$SHELF_HOSTS} {
+	tls /etc/shelf/origin.pem /etc/shelf/origin.key
+	encode zstd gzip
+	reverse_proxy {$SHELF_UPSTREAMS} {
+		lb_policy least_conn
+		health_uri /healthz
+		health_interval 10s
+		# A process that is restarting is passed over; the request goes to the next one.
+		lb_try_duration 5s
+		fail_duration 10s
+	}
+	log {
+		output file /var/log/caddy/shelf.log {
+			roll_size 50MiB
+			roll_keep 5
+		}
+	}
+}
