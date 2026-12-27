@@ -11,6 +11,7 @@ export const de: Messages = {
     skip: 'Zum Inhalt springen',
     /** The footer of every page. <1> links to the About page's section on leaving a list out. */
     footer: '{site} verzeichnet Namen, Abschnitte und Links. Beschreibungen gehören den Listen und werden hier nicht übernommen. Du pflegst eine Liste und möchtest sie hier nicht sehen? <1>Eröffne ein Issue</1>.',
+    aubergine: '<1>Aubergine</1>: ein KI-Produktivitätswerkzeug für Softwareentwickler, von den Machern von {site}.',
     /** The label of the breadcrumb trail (for screen readers). */
     breadcrumb: 'Brotkrumennavigation',
   },

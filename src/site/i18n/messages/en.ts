@@ -19,6 +19,8 @@ export const en = {
     skip: 'Skip to the content',
     /** The footer of every page. <1> links to the About page's section on leaving a list out. */
     footer: '{site} indexes names, sections and links. Descriptions belong to the lists and are not copied here. Keep a list and want it left out? <1>Open an issue</1>.',
+    /** Under the footer's sentence on every page. <1> links to Aubergine's repository; the makers of the site make it. */
+    aubergine: '<1>Aubergine</1>: an AI productivity tool for software engineers, from the makers of {site}.',
     /** The label of the breadcrumb trail (for screen readers). */
     breadcrumb: 'Breadcrumb',
   },

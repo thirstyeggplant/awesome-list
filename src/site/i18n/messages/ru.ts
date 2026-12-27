@@ -10,6 +10,7 @@ export const ru: Messages = {
     skip: 'Перейти к содержимому',
     /** The footer of every page. <1> links to the About page's section on leaving a list out. */
     footer: '{site} индексирует названия, разделы и ссылки. Описания принадлежат спискам и сюда не копируются. Ведёте список и хотите убрать его отсюда? <1>Создайте issue</1>.',
+    aubergine: '<1>Aubergine</1> — ИИ-инструмент продуктивности для программистов от создателей {site}.',
     /** The label of the breadcrumb trail (for screen readers). */
     breadcrumb: 'Навигационная цепочка',
   },
