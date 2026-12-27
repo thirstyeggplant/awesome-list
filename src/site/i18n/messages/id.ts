@@ -11,6 +11,7 @@ export const id: Messages = {
     skip: 'Langsung ke konten',
     /** The footer of every page. <1> links to the About page's section on leaving a list out. */
     footer: '{site} mengindeks nama, bagian, dan tautan. Deskripsi tetap milik daftar masing-masing dan tidak disalin ke sini. Kamu mengelola sebuah daftar dan ingin daftar itu tidak dimuat? <1>Buka issue</1>.',
+    aubergine: '<1>Aubergine</1>: alat produktivitas AI untuk insinyur perangkat lunak, dari pembuat {site}.',
     /** The label of the breadcrumb trail (for screen readers). */
     breadcrumb: 'Breadcrumb',
   },

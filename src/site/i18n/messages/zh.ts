@@ -11,6 +11,7 @@ export const zh: Messages = {
     skip: '跳到正文',
     /** The footer of every page. <1> links to the About page's section on leaving a list out. */
     footer: '{site} 只收录名称、章节和链接。描述归各清单所有，本站不复制。你维护的清单希望不被收录？请<1>提交 issue</1>。',
+    aubergine: '<1>Aubergine</1>：面向软件工程师的 AI 效率工具，由 {site} 的制作者开发。',
     /** The label of the breadcrumb trail (for screen readers). */
     breadcrumb: '面包屑导航',
   },

@@ -11,6 +11,7 @@ export const ko: Messages = {
     skip: '본문으로 건너뛰기',
     /** The footer of every page. <1> links to the About page's section on leaving a list out. */
     footer: '{site}는 이름, 섹션, 링크만 색인합니다. 설명은 각 목록의 것이므로 여기에 옮기지 않습니다. 목록을 관리하는데 제외되길 원하시나요? <1>이슈를 열어 주세요</1>.',
+    aubergine: '<1>Aubergine</1>: 소프트웨어 엔지니어를 위한 AI 생산성 도구. {site} 제작진이 만들었습니다.',
     /** The label of the breadcrumb trail (for screen readers). */
     breadcrumb: '현재 위치',
   },

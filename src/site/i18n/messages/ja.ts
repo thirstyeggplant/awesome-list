@@ -11,6 +11,7 @@ export const ja: Messages = {
     skip: 'コンテンツへスキップ',
     /** The footer of every page. <1> links to the About page's section on leaving a list out. */
     footer: '{site}は名前、セクション、リンクを索引化しています。説明文は各リストのものであり、ここには転載していません。リストを管理していて掲載を外したい場合は<1>Issueを作成</1>してください。',
+    aubergine: '<1>Aubergine</1>：ソフトウェアエンジニアのためのAI生産性ツール。{site} の制作者が開発しています。',
     /** The label of the breadcrumb trail (for screen readers). */
     breadcrumb: 'パンくずリスト',
   },

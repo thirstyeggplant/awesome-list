@@ -66,6 +66,9 @@ function switcher(ctx: Ctx): Html {
   })}</ul></nav>`;
 }
 
+/** The makers' other project, named in the footer of every page. */
+const AUBERGINE = 'https://github.com/thirstyeggplant/aubergine';
+
 /** The mark beside the name: the favicon's four books on their shelf, in the theme's colours. */
 const MARK = html`<svg class="mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><g class="books"><rect x="6" y="8" width="4" height="17"/><rect x="11.5" y="6" width="4" height="19"/><rect x="17" y="10" width="4" height="15"/><rect x="21.6" y="9.2" width="4" height="16" transform="rotate(-14 23.6 25)"/></g><rect class="board" x="4" y="25" width="24" height="2"/></svg>`;
 
@@ -143,7 +146,8 @@ ${page.route === 'home' || page.route === 'search' ? '' : html`<form class="top-
 <main id="main"><div class="page">${page.main}</div></main>
 <footer class="foot"><div class="foot-in">
 <div class="foot-about"><a class="brand" href="${loc.href('/')}" translate="no">${MARK}${ctx.siteName}</a>
-<p>${loc.h(m.site.footer, { site: ctx.siteName }, { 1: (t) => html`<a href="${loc.href('/about')}#leave-out">${t}</a>` })}</p></div>
+<p>${loc.h(m.site.footer, { site: ctx.siteName }, { 1: (t) => html`<a href="${loc.href('/about')}#leave-out">${t}</a>` })}</p>
+<p>${loc.h(m.site.aubergine, { site: ctx.siteName }, { 1: (t) => html`<a href="${AUBERGINE}" translate="no">${t}</a>` })}</p></div>
 <div class="foot-links"><ul class="foot-nav"><li><a href="${loc.href('/lists')}">${m.nav.lists}</a></li><li><a href="${loc.href('/items')}">${m.nav.items}</a></li><li><a href="${loc.href('/about')}">${m.nav.about}</a></li></ul>
 ${switcher(ctx)}</div>
 </div></footer>
