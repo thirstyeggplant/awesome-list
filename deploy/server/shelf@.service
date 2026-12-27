@@ -1,0 +1,24 @@
+# One copy of the site on one port: shelf@8081, shelf@8082, … (setup.sh starts one per processor).
+# It reads /srv/shelf/current, which deploy.sh points at the newest release.
+[Unit]
+Description=Shelf, the site, on port %i
+After=network.target
+
+[Service]
+User=shelf
+Group=shelf
+WorkingDirectory=/srv/shelf/current
+EnvironmentFile=/etc/shelf/env
+Environment=PORT=%i HOST=127.0.0.1 TRUST_PROXY=1 SITE_DB=/srv/shelf/current/out/site.db SITE_ASSETS=/srv/shelf/current/out/site-assets NODE_ENV=production
+ExecStart=/srv/shelf/current/node_modules/.bin/tsx src/site/server.ts
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/srv/shelf
+MemoryMax=700M
+
+[Install]
+WantedBy=multi-user.target

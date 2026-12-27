@@ -29,14 +29,19 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
+      # 'false' once the site is served by the server of docs/server.md alone: every Cloudflare step is skipped.
+      DEPLOY_WORKER: ${{ vars.DEPLOY_WORKER }}
     steps:
       - name: Check the secrets and the variable
         env:
           PIPELINE_GITHUB_TOKEN: ${{ secrets.PIPELINE_GITHUB_TOKEN }}
         run: |
           missing=''
-          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing secrets.CLOUDFLARE_API_TOKEN"
-          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing secrets.CLOUDFLARE_ACCOUNT_ID"
+          # The Worker's secrets are only needed while the Worker is deployed (vars.DEPLOY_WORKER is not 'false').
+          if [ "$DEPLOY_WORKER" != 'false' ]; then
+            [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing secrets.CLOUDFLARE_API_TOKEN"
+            [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing secrets.CLOUDFLARE_ACCOUNT_ID"
+          fi
           [ -n "$PIPELINE_GITHUB_TOKEN" ] || missing="$missing secrets.PIPELINE_GITHUB_TOKEN"
           [ -n "$SITE_ORIGIN" ] || missing="$missing vars.SITE_ORIGIN"
           if [ -n "$missing" ]; then
@@ -73,9 +78,31 @@ jobs:
 
       - run: pnpm test
 
+      # Only when vars.SERVER_TARGET names a server (docs/server.md). It is independent of the Worker below, so
+      # both can be deployed while the move is tried.
+      - name: Deploy to the server
+        if: vars.SERVER_TARGET != ''
+        env:
+          SERVER_TARGET: ${{ vars.SERVER_TARGET }}
+          SERVER_KNOWN_HOSTS: ${{ vars.SERVER_KNOWN_HOSTS }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          if [ -z "$SERVER_SSH_KEY" ] || [ -z "$SERVER_KNOWN_HOSTS" ]; then
+            echo "::error::Not set: secrets.SERVER_SSH_KEY or vars.SERVER_KNOWN_HOSTS (see docs/server.md)."; exit 1
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SERVER_SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SERVER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          sh deploy/server/deploy.sh "$SERVER_TARGET"
+
       - name: Compare with the live build
         id: live
         run: |
+          if [ "$DEPLOY_WORKER" = 'false' ]; then
+            echo "vars.DEPLOY_WORKER is false: the Worker is not deployed."
+            echo "same=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           live=$(curl -fsS --max-time 20 "$SITE_ORIGIN/healthz" | sed -n 's/^ok \([0-9a-f]*\)$/\1/p' || true)
           echo "id=$live" >> "$GITHUB_OUTPUT"
           if [ "$live" = "$BUILD" ]; then

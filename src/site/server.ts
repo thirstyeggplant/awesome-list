@@ -1,6 +1,8 @@
 // pnpm serve: the site on this computer, as the Worker serves it. A node:http bridge to the same handler,
 // with the static files of out/site-assets/ served first (and their _headers), as Cloudflare does.
-// Environment: PORT (8080), SITE_DB (out/site.db), SITE_ASSETS (out/site-assets), SITE_ORIGIN.
+// Environment: PORT (8080), SITE_DB (out/site.db), SITE_ASSETS (out/site-assets), SITE_ORIGIN; and for a server
+// behind a web server of its own (docs/server.md): HOST (the address to listen on; every address when not set) and
+// TRUST_PROXY=1 (the request came over https when X-Forwarded-Proto says so).
 import { readFile, stat } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { extname, join } from 'node:path';
@@ -66,13 +68,16 @@ export async function nodeHandler(assetsDir: string, app: Handler): Promise<Hand
 }
 
 /** node:http to a Request, and the Response back. */
-export function bridge(handler: Handler): (req: IncomingMessage, res: ServerResponse) => void {
+export function bridge(handler: Handler, trustProxy = false): (req: IncomingMessage, res: ServerResponse) => void {
   return (req, res) => {
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) {
       if (v !== undefined) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
     }
-    const url = `http://${req.headers.host ?? 'localhost'}${req.url ?? '/'}`;
+    // Behind a web server on the same machine the request reaches this one over plain http whatever the visitor
+    // used; only then is the header believed.
+    const scheme = trustProxy && req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http';
+    const url = `${scheme}://${req.headers.host ?? 'localhost'}${req.url ?? '/'}`;
     handler(new Request(url, { method: req.method ?? 'GET', headers }))
       .then(async (r) => {
         const body = r.body === null ? null : Buffer.from(await r.arrayBuffer());
@@ -87,9 +92,9 @@ export function bridge(handler: Handler): (req: IncomingMessage, res: ServerResp
   };
 }
 
-export function serve(handler: Handler, port: number): Promise<Server> {
-  const server = createServer(bridge(handler));
-  return new Promise((resolve) => server.listen(port, () => { resolve(server); }));
+export function serve(handler: Handler, port: number, options: { host?: string; trustProxy?: boolean } = {}): Promise<Server> {
+  const server = createServer(bridge(handler, options.trustProxy ?? false));
+  return new Promise((resolve) => server.listen(port, options.host, () => { resolve(server); }));
 }
 
 async function main(): Promise<void> {
@@ -100,7 +105,8 @@ async function main(): Promise<void> {
   const origin = (process.env.SITE_ORIGIN ?? LOCAL_ORIGIN).replace(/\/+$/, '');
   const sql = nodeSql(dbPath);
   const app = createApp({ sql: () => sql, loadAsset: fileAssets(assetsDir), origin });
-  const server = await serve(await nodeHandler(assetsDir, app), port);
+  const host = process.env.HOST === undefined || process.env.HOST === '' ? undefined : process.env.HOST;
+  const server = await serve(await nodeHandler(assetsDir, app), port, { ...(host === undefined ? {} : { host }), trustProxy: process.env.TRUST_PROXY === '1' });
   const address = server.address();
   const shown = typeof address === 'object' && address !== null ? address.port : port;
   console.log(`serving ${dbPath} and ${assetsDir} on http://localhost:${shown} (ready in ${Math.round(performance.now() - started)} ms)`);
