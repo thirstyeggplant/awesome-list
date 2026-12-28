@@ -17,6 +17,11 @@ their limit at that traffic. An hour later a burst of about 175 requests a secon
 than the two processes could answer, and most of that minute's requests failed (502). Since then a process
 that is more than a quarter of a second behind answers a filter page with three filters or more "busy" (503
 with `Retry-After`) at once, and Node keeps the web server's connections open for 75 seconds.
+On 2026-12-28 at 13:00 UTC a flood of over 400 requests a second for filter pages, from 24,000 addresses,
+filled the line of connections waiting for the site's processes; Caddy held the waiting requests, grew to
+2.9 GB and was killed by the system. It did not come back by itself and the site answered only from
+Cloudflare's cache for nine hours. Since then Caddy restarts by itself and is capped at 1200 MB, waits one
+second for a process instead of five, and the processes take a longer line of connections.
 **Not run yet:** that answer under real traffic, a rollback, and more than an hour of real traffic.
 
 ## The parts
