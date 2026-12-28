@@ -5,10 +5,12 @@ Workers every request is billed, a cached one too (read in Cloudflare's document
 Cloudflare is only a cache in front of a rented server. A page the cache holds costs nothing; only a page it
 does not hold reaches the server, whose price is fixed.
 
-**This was written and not run on a real server.** What was run: the Node server with `HOST` and `TRUST_PROXY`
-on a Mac, where one process served 280 pages a second of the slowest kind (a filter page) and 2,000 of the
-fastest; `shellcheck` on both scripts; the unit tests. Not run: `setup.sh`, `deploy.sh` against a server,
-Caddy with this configuration, and the workflow step.
+**What was run, on 2026-12-27:** `setup.sh` and `deploy.sh` from a Mac against one DigitalOcean server
+(Ubuntu 24.04, 2 shared processors, 4 GB), with a build of 671 lists. Both processes answered `/healthz` and
+pages on `127.0.0.1`. One process served 225 pages a second of the fastest kind (the home page) and 42 to 49
+of the slowest (a filter page, a long list), about a seventh of what a Mac did. **Not run yet:** Caddy with
+the certificate, a request through Cloudflare, the workflow's deploy step, a rollback, and the site under its
+real traffic.
 
 ## The parts
 
