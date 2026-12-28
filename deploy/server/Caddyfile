@@ -8,11 +8,11 @@
 	encode zstd gzip
 	reverse_proxy {$SHELF_UPSTREAMS} {
 		lb_policy least_conn
-		health_uri /healthz
-		health_interval 10s
-		# A process that is restarting is passed over; the request goes to the next one.
+		# A process that is restarting refuses the connection; the request then goes to the next one.
+		# No health check and no fail_duration: under real traffic a busy process answered the check late,
+		# was taken out, and the other then got everything and was taken out too (2026-12-27).
 		lb_try_duration 5s
-		fail_duration 10s
+		lb_try_interval 250ms
 	}
 	log {
 		output file /var/log/caddy/shelf.log {
