@@ -52,7 +52,9 @@ printf '%s\n' "${ports# }" > /etc/shelf/ports
 install -m 644 "$here/shelf@.service" /etc/systemd/system/shelf@.service
 install -m 644 "$here/Caddyfile" /etc/caddy/Caddyfile
 mkdir -p /etc/systemd/system/caddy.service.d
-printf '[Service]\nEnvironmentFile=/etc/shelf/caddy.env\n' > /etc/systemd/system/caddy.service.d/shelf.conf
+# Caddy comes back by itself, and is stopped and started again at 1200 MB instead of taking the whole server's
+# memory: on 2026-12-28 a flood made it hold 2.9 GB, the system killed it, and it stayed down for nine hours.
+printf '[Service]\nEnvironmentFile=/etc/shelf/caddy.env\nRestart=always\nRestartSec=2\nMemoryMax=1200M\n' > /etc/systemd/system/caddy.service.d/shelf.conf
 
 # deploy.sh restarts the site's processes as the user shelf, and nothing else.
 printf 'shelf ALL=(root) NOPASSWD: /usr/bin/systemctl restart shelf@*, /usr/bin/systemctl enable --now shelf@*, /usr/bin/systemctl is-active shelf@*\n' > /etc/sudoers.d/shelf

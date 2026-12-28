@@ -19,6 +19,8 @@ ProtectHome=true
 PrivateTmp=true
 ReadOnlyPaths=/srv/shelf
 MemoryMax=700M
+# Many connections at once in a flood; the usual 1024 is too few.
+LimitNOFILE=65536
 
 [Install]
 WantedBy=multi-user.target

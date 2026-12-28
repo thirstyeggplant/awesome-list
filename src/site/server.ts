@@ -142,7 +142,8 @@ export function serve(handler: Handler, port: number, options: { host?: string; 
   server.keepAliveTimeout = 75_000;
   server.headersTimeout = 80_000;
   server.on('close', clock.stop);
-  return new Promise((resolve) => server.listen(port, options.host, () => { resolve(server); }));
+  // A long line of connections waiting to be taken in: in a flood the usual 511 filled and the rest timed out.
+  return new Promise((resolve) => server.listen({ port, ...(options.host === undefined ? {} : { host: options.host }), backlog: 4096 }, () => { resolve(server); }));
 }
 
 async function main(): Promise<void> {
