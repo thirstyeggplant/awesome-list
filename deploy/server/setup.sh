@@ -59,6 +59,19 @@ printf 'shelf ALL=(root) NOPASSWD: /usr/bin/systemctl restart shelf@*, /usr/bin/
 chmod 440 /etc/sudoers.d/shelf
 visudo -cf /etc/sudoers.d/shelf
 
+# Security updates install themselves.
+apt-get install -y unattended-upgrades
+printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' > /etc/apt/apt.conf.d/20auto-upgrades
+
+# Logging in is by key only, once a key is there to log in with (otherwise this would lock the server).
+if [ -s /root/.ssh/authorized_keys ]; then
+  printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin prohibit-password\n' > /etc/ssh/sshd_config.d/00-shelf.conf
+  sshd -t
+  systemctl reload ssh 2>/dev/null || systemctl reload sshd
+else
+  echo "No key in /root/.ssh/authorized_keys: password logins are left as they were." >&2
+fi
+
 systemctl daemon-reload
 echo
 echo "Done: $n process(es) on ports${ports}."
