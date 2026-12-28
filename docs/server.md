@@ -26,6 +26,8 @@ Caddy with this configuration, and the workflow step.
 
 1. **Rent a server**: Debian 12 or Ubuntu 24.04, 2 to 4 processors, 4 GB of memory, 20 GB of disk.
 2. **On the server, as root:** copy `deploy/server/` there and run `sh setup.sh weeklymatcha.com`.
+   It also switches on automatic security updates and, when root has a key to log in with, switches
+   password logins off.
 3. **A certificate for the origin:** in Cloudflare, SSL/TLS → Origin Server → Create Certificate, for the
    site's name and `www`. Save the certificate as `/etc/shelf/origin.pem` and the key as
    `/etc/shelf/origin.key` (owner root, group caddy, mode 640), then `systemctl restart caddy`.
