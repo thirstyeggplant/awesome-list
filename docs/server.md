@@ -8,9 +8,12 @@ does not hold reaches the server, whose price is fixed.
 **What was run, on 2026-12-27:** `setup.sh` and `deploy.sh` from a Mac against one DigitalOcean server
 (Ubuntu 24.04, 2 shared processors, 4 GB), with a build of 671 lists. Both processes answered `/healthz` and
 pages on `127.0.0.1`. One process served 225 pages a second of the fastest kind (the home page) and 42 to 49
-of the slowest (a filter page, a long list), about a seventh of what a Mac did. **Not run yet:** Caddy with
-the certificate, a request through Cloudflare, the workflow's deploy step, a rollback, and the site under its
-real traffic.
+of the slowest (a filter page, a long list), about a seventh of what a Mac did. **The switch, the same day:** the site was moved to this server behind Cloudflare's cache. About 50 requests
+a second reached the server, nearly all filter pages (`/items?…`) with addresses not asked for before, which a
+cache cannot answer. With Caddy's health check on, one request in eight failed (502, 503): a busy process
+answered the check late and was taken out. With the check removed none failed in two minutes, with the
+processors 50 to 90% busy, a median answer of 0.3 s and one in a hundred over 9 s. Two processors are close to
+their limit at that traffic. **Not run yet:** a rollback, and more than an hour of real traffic.
 
 ## The parts
 
