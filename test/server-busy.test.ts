@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { describe, expect, it } from 'vitest';
-import { BEHIND_MS, behindClock, bridge, isDeepFilter } from '../src/site/server.js';
+import { AT_ONCE, BEHIND_MS, behindClock, bridge, isDeepFilter } from '../src/site/server.js';
 
 const page = (): Promise<Response> => Promise.resolve(new Response('a page'));
 
@@ -33,6 +33,32 @@ describe('a process that has fallen behind', () => {
     expect(await answers(BEHIND_MS + 1, '/items?lang=go')).toMatchObject({ status: 200, text: 'a page' });
     expect(await answers(BEHIND_MS + 1, '/')).toMatchObject({ status: 200 });
     expect(await answers(0, deep)).toMatchObject({ status: 200, text: 'a page' });
+  });
+
+  it('answers busy for a deep filter page while it is making several pages, and serves it again afterwards', async () => {
+    const waiting: (() => void)[] = [];
+    const slow = (): Promise<Response> => new Promise((resolve) => { waiting.push(() => { resolve(new Response('a page')); }); });
+    const server = createServer(bridge(slow, false, () => 0));
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => { resolve(); }));
+    try {
+      const { port } = server.address() as AddressInfo;
+      const at = (path: string): Promise<Response> => fetch(`http://127.0.0.1:${port}${path}`);
+      const deep = '/items?lang=go&license=mit&stars=100';
+      const first = Array.from({ length: AT_ONCE }, () => at(deep));
+      while (waiting.length < AT_ONCE) await new Promise((r) => setTimeout(r, 5));
+      expect((await at(deep)).status).toBe(503);
+      const plain = at('/');
+      while (waiting.length < AT_ONCE + 1) await new Promise((r) => setTimeout(r, 5));
+      for (const go of waiting.splice(0)) go();
+      expect((await plain).status).toBe(200);
+      for (const r of await Promise.all(first)) expect(r.status).toBe(200);
+      const after = at(deep);
+      while (waiting.length < 1) await new Promise((r) => setTimeout(r, 5));
+      for (const go of waiting.splice(0)) go();
+      expect((await after).status).toBe(200);
+    } finally {
+      server.close();
+    }
   });
 
   it('measures how late its timer is', () => {

@@ -71,6 +71,8 @@ export async function nodeHandler(assetsDir: string, app: Handler): Promise<Hand
 export const DEEP_FILTERS = 3;
 /** How far behind (ms) the process may be before deep filter pages are answered "busy". */
 export const BEHIND_MS = 250;
+/** How many pages one process may be making at once before deep filter pages are answered "busy". */
+export const AT_ONCE = 6;
 
 /** Is this a filter page with many filters: one of millions of addresses, which no cache has seen before? */
 export function isDeepFilter(url: string): boolean {
@@ -95,10 +97,13 @@ export function behindClock(now: () => number = () => performance.now()): { behi
 
 /** node:http to a Request, and the Response back. `behind` says how late the process is (ms); none means never. */
 export function bridge(handler: Handler, trustProxy = false, behind: () => number = () => 0): (req: IncomingMessage, res: ServerResponse) => void {
+  let inProgress = 0;
   return (req, res) => {
     // Too far behind: a deep filter page is answered at once, without the database, so that the line gets
     // shorter and every other page stays quick. 503 with Retry-After is what a crawler is asked to respect.
-    if (behind() > BEHIND_MS && isDeepFilter(req.url ?? '/')) {
+    // The count matters more than the clock: requests that arrive together are all taken in before the first
+    // one reads the database, so the clock is not late yet when the line is already long (2026-12-28).
+    if ((inProgress >= AT_ONCE || behind() > BEHIND_MS) && isDeepFilter(req.url ?? '/')) {
       res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '120', 'Cache-Control': 'no-store' });
       res.end('Busy: please try again in a few minutes\n');
       return;
@@ -111,6 +116,10 @@ export function bridge(handler: Handler, trustProxy = false, behind: () => numbe
     // used; only then is the header believed.
     const scheme = trustProxy && req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http';
     const url = `${scheme}://${req.headers.host ?? 'localhost'}${req.url ?? '/'}`;
+    inProgress += 1;
+    let counted = true;
+    const done = (): void => { if (counted) { counted = false; inProgress -= 1; } };
+    res.on('close', done);
     handler(new Request(url, { method: req.method ?? 'GET', headers }))
       .then(async (r) => {
         const body = r.body === null ? null : Buffer.from(await r.arrayBuffer());
