@@ -13,7 +13,11 @@ a second reached the server, nearly all filter pages (`/items?…`) with address
 cache cannot answer. With Caddy's health check on, one request in eight failed (502, 503): a busy process
 answered the check late and was taken out. With the check removed none failed in two minutes, with the
 processors 50 to 90% busy, a median answer of 0.3 s and one in a hundred over 9 s. Two processors are close to
-their limit at that traffic. **Not run yet:** a rollback, and more than an hour of real traffic.
+their limit at that traffic. An hour later a burst of about 175 requests a second for filter pages, from over 16,000 addresses, was more
+than the two processes could answer, and most of that minute's requests failed (502). Since then a process
+that is more than a quarter of a second behind answers a filter page with three filters or more "busy" (503
+with `Retry-After`) at once, and Node keeps the web server's connections open for 75 seconds.
+**Not run yet:** that answer under real traffic, a rollback, and more than an hour of real traffic.
 
 ## The parts
 
