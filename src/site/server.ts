@@ -67,9 +67,42 @@ export async function nodeHandler(assetsDir: string, app: Handler): Promise<Hand
   };
 }
 
-/** node:http to a Request, and the Response back. */
-export function bridge(handler: Handler, trustProxy = false): (req: IncomingMessage, res: ServerResponse) => void {
+/** A filter page with this many filters or more is the first thing given up when the process falls behind. */
+export const DEEP_FILTERS = 3;
+/** How far behind (ms) the process may be before deep filter pages are answered "busy". */
+export const BEHIND_MS = 250;
+
+/** Is this a filter page with many filters: one of millions of addresses, which no cache has seen before? */
+export function isDeepFilter(url: string): boolean {
+  const q = url.indexOf('?');
+  if (q < 0) return false;
+  const path = url.slice(0, q);
+  if (!path.endsWith('/items')) return false;
+  return url.slice(q + 1).split('&').filter((part) => part.includes('=')).length >= DEEP_FILTERS;
+}
+
+/**
+ * How far behind the process is: a timer that should fire every 50 ms says how late it was. The database is read
+ * in the same thread, so requests wait in a line; when the line is long the timer is late by as much.
+ */
+export function behindClock(now: () => number = () => performance.now()): { behind: () => number; stop: () => void } {
+  const every = 50;
+  let last = now();
+  const timer = setInterval(() => { last = now(); }, every);
+  timer.unref();
+  return { behind: () => Math.max(0, now() - last - every), stop: () => { clearInterval(timer); } };
+}
+
+/** node:http to a Request, and the Response back. `behind` says how late the process is (ms); none means never. */
+export function bridge(handler: Handler, trustProxy = false, behind: () => number = () => 0): (req: IncomingMessage, res: ServerResponse) => void {
   return (req, res) => {
+    // Too far behind: a deep filter page is answered at once, without the database, so that the line gets
+    // shorter and every other page stays quick. 503 with Retry-After is what a crawler is asked to respect.
+    if (behind() > BEHIND_MS && isDeepFilter(req.url ?? '/')) {
+      res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '120', 'Cache-Control': 'no-store' });
+      res.end('Busy: please try again in a few minutes\n');
+      return;
+    }
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) {
       if (v !== undefined) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
@@ -93,7 +126,13 @@ export function bridge(handler: Handler, trustProxy = false): (req: IncomingMess
 }
 
 export function serve(handler: Handler, port: number, options: { host?: string; trustProxy?: boolean } = {}): Promise<Server> {
-  const server = createServer(bridge(handler, options.trustProxy ?? false));
+  const clock = behindClock();
+  const server = createServer(bridge(handler, options.trustProxy ?? false, clock.behind));
+  // The web server in front keeps connections open and uses them again; closing one after Node's usual five
+  // seconds cut off requests that had just been sent on it.
+  server.keepAliveTimeout = 75_000;
+  server.headersTimeout = 80_000;
+  server.on('close', clock.stop);
   return new Promise((resolve) => server.listen(port, options.host, () => { resolve(server); }));
 }
 
