@@ -2371,6 +2371,10 @@
     "summary": "An unofficial guide to a16z speedrun: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-ai-engineers": {
+    "summary": "Engineers known for public work in AI: frameworks, running models, building with language models, and teaching.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-alchemist-accelerator": {
     "summary": "An unofficial guide to Alchemist Accelerator: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
@@ -2459,12 +2463,20 @@
     "summary": "Free and legal things: goods given away nearby, books, courses, films, software, games, food help and days out.",
     "sourceHash": ""
   },
+  "thirstyeggplant/awesome-full-stack-engineers": {
+    "summary": "Engineers known for public work across the web stack: frameworks, runtimes, languages, tools and teaching.",
+    "sourceHash": ""
+  },
   "thirstyeggplant/awesome-gener8tor": {
     "summary": "An unofficial guide to gener8tor: its programme, how to apply, its companies and what it publishes.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-google-for-startups": {
     "summary": "An unofficial guide to Google for Startups: its programme, how to apply, its companies and what it publishes.",
+    "sourceHash": ""
+  },
+  "thirstyeggplant/awesome-growth-engineers": {
+    "summary": "Engineers and leaders known for public work on growth: experiments, analytics, onboarding and pricing.",
     "sourceHash": ""
   },
   "thirstyeggplant/awesome-iterative": {

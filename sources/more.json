@@ -542,5 +542,29 @@
     "subcategory": null,
     "nameInIndex": "Parents and Babies",
     "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-ai-engineers",
+    "category": "Work",
+    "subcategory": null,
+    "nameInIndex": "AI Engineers",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-full-stack-engineers",
+    "category": "Work",
+    "subcategory": null,
+    "nameInIndex": "Full Stack Engineers",
+    "sourceDescription": null
+  },
+  {
+    "owner": "thirstyeggplant",
+    "repo": "awesome-growth-engineers",
+    "category": "Work",
+    "subcategory": null,
+    "nameInIndex": "Growth Engineers",
+    "sourceDescription": null
   }
 ]
