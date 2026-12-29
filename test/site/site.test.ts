@@ -49,6 +49,10 @@ async function get(url: string, headers: Record<string, string> = {}, f: Fixture
 const body = async (url: string): Promise<string> => (await get(url)).body;
 const cssPath = async (): Promise<string> => /href="(\/assets\/[0-9a-f]{10}\/site\.css)"/.exec(await body('/'))?.[1] ?? '';
 
+/** The security header of every page: the site itself, and Google Analytics. */
+const CSP =
+  "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com";
+
 describe('routes', () => {
   it('answers 200 on every route', async () => {
     const css = await cssPath();
@@ -226,12 +230,22 @@ describe('routes', () => {
     expect(r.headers.get('Location')).toBe('/items?q=rocket&lang=go&topic=cli');
   });
 
+  it('loads Google Analytics on every page, from Google and from a file of its own, with nothing written into the page', async () => {
+    for (const path of ['/', '/lists', '/de', '/about']) {
+      const page = await body(path);
+      expect(page, path).toContain('<script async src="https://www.googletagmanager.com/gtag/js?id=G-LZCLWKTN0D"></script>');
+      expect(page, path).toMatch(/<script src="\/assets\/[0-9a-f]{10}\/tag\.js" data-id="G-LZCLWKTN0D" defer><\/script>/);
+      // The security header allows no inline script: every script element but structured data has a src.
+      for (const tag of page.match(/<script[^>]*>/g) ?? []) expect(tag.includes(' src=') || tag.includes('application/ld+json'), tag).toBe(true);
+    }
+  });
+
   it('answers 304 to the ETag before any query, and sends the headers', async () => {
     const r = await get('/lists');
     const etag = r.headers.get('ETag') ?? '';
     expect(etag).toBe(`W/"${fixture.build.buildId}"`);
     expect(etag).toMatch(/^W\/"[0-9a-f]{12}"$/);
-    expect(r.headers.get('Content-Security-Policy')).toBe("default-src 'self'");
+    expect(r.headers.get('Content-Security-Policy')).toBe(CSP);
     expect(r.headers.get('X-Content-Type-Options')).toBe('nosniff');
     expect(r.headers.get('Referrer-Policy')).toBe('strict-origin-when-cross-origin');
     expect(r.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
@@ -257,7 +271,7 @@ describe('routes', () => {
     });
     const r304 = await worker(new Request(`${ORIGIN}/items?lang=go`, { headers: { 'if-none-match': etag } }));
     expect(r304.status).toBe(304);
-    expect(r304.headers.get('Content-Security-Policy')).toBe("default-src 'self'");
+    expect(r304.headers.get('Content-Security-Policy')).toBe(CSP);
     expect(asked).toBe(0);
     expect((await worker(new Request(`${ORIGIN}/`, { method: 'POST' }))).status).toBe(405);
 
@@ -396,7 +410,7 @@ describe('sharing', () => {
   it('keeps the CSP as it was, with no inline script on a page that shares', async () => {
     for (const path of ['/lists/alpha/awesome-widgets', '/gh/acme/rocket', '/']) {
       const r = await get(path);
-      expect(r.headers.get('Content-Security-Policy')).toBe("default-src 'self'");
+      expect(r.headers.get('Content-Security-Policy')).toBe(CSP);
       expect(r.body.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')).not.toMatch(/<script(?![^>]*\ssrc=)/);
       expect(r.body).not.toMatch(/\son[a-z]+="/);
     }

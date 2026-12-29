@@ -447,7 +447,7 @@ export async function buildSite(options: BuildOptions): Promise<BuildResult> {
     return a.path;
   };
   const assetPaths = {
-    css: assetPath('site.css'), quick: assetPath('quick.js'), listfilter: assetPath('listfilter.js'), og: assetPath('og.png'),
+    css: assetPath('site.css'), quick: assetPath('quick.js'), listfilter: assetPath('listfilter.js'), og: assetPath('og.png'), tag: assetPath('tag.js'),
   };
   const rootFiles = readRootFiles(join(SITE_DIR, 'assets'), SITE_NAME);
   // The translations are part of the build: a changed one must change the ETag.

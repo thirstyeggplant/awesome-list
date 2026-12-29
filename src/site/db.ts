@@ -44,7 +44,7 @@ export interface Meta {
     itemsInTwoOrMore: number;
   };
   /** The paths of the site's CSS and scripts, /assets/{hash}/{name}. */
-  assets: { css: string; quick: string; listfilter: string; og: string };
+  assets: { css: string; quick: string; listfilter: string; og: string; tag?: string };
   /** What the home page shows from the terms: the languages with the most items, as [slug, label, count]. */
   top: { langs: [string, string, number][]; langLists: Record<string, number[]> };
 }

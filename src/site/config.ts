@@ -66,3 +66,6 @@ export const AI_CRAWLERS = [
   'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',
   'Google-Extended', 'Applebot-Extended', 'CCBot', 'Amazonbot', 'meta-externalagent',
 ] as const;
+
+/** The Google Analytics measurement ID of the live site. Not a secret: it is in every page. */
+export const ANALYTICS_ID = 'G-LZCLWKTN0D';

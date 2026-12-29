@@ -1,4 +1,5 @@
 // The shell of every page: head, header, main, footer (with the language switcher) and the quick-search dialog.
+import { ANALYTICS_ID, LOCAL_ORIGIN } from '../config.js';
 import { html, jsonLd, type Html } from '../html.js';
 import { alternates, indexedIn, type Indexing, type Route } from '../i18n/indexing.js';
 import { LOCALES, LOCALE_INFO, localePath } from '../i18n/locales.js';
@@ -67,6 +68,17 @@ function switcher(ctx: Ctx): Html {
 }
 
 /** The makers' other project, named in the footer of every page. */
+/**
+ * Google Analytics, on the live site only: not on this computer (`pnpm serve`), and not from a build made before
+ * the script's file existed. Google's loader, then the site's own file that starts it (assets/tag.js).
+ */
+function analytics(ctx: Ctx): Html | '' {
+  if (ctx.origin === LOCAL_ORIGIN || ctx.assets.tag === undefined) return '';
+  return html`<script async src="https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}"></script>
+<script src="${ctx.assets.tag}" data-id="${ANALYTICS_ID}" defer></script>
+`;
+}
+
 const AUBERGINE = 'https://github.com/thirstyeggplant/aubergine';
 
 /** The mark beside the name: the favicon's four books on their shelf, in the theme's colours. */
@@ -131,7 +143,7 @@ ${page.description ? html`<meta name="description" content="${page.description}"
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="${ctx.assets.css}">
 <script src="${ctx.assets.quick}" defer></script>
-${(page.scripts ?? []).map((s) => html`<script src="${ctx.assets[s]}" defer></script>\n`)}${
+${analytics(ctx)}${(page.scripts ?? []).map((s) => html`<script src="${ctx.assets[s]}" defer></script>\n`)}${
     selfCanonical && page.jsonLd && page.jsonLd.length > 0 ? html`${jsonLd(page.jsonLd.length === 1 ? page.jsonLd[0] : page.jsonLd)}\n` : ''
   }</head>
 <body>

@@ -23,7 +23,11 @@ export const TYPES = {
 } as const;
 
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
-  'Content-Security-Policy': "default-src 'self'",
+  // Everything from the site itself, and Google Analytics: its script, where it reports to, and its pixel.
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' https://www.googletagmanager.com; " +
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; " +
+    "img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com",
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   // HTTPS only, for a year, this host alone. A browser ignores it on a plain-http answer (RFC 6797, 8.1), so it
