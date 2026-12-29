@@ -1,4 +1,4 @@
-// /: the search box, the counts, every list by category, and the items named by the most lists.
+// /: what the site is for, the search box, popular topics, every list by category, and the items named by the most lists.
 import type { Db, ListRow } from '../db.js';
 import { html, type Html } from '../html.js';
 import { EMPTY_ITEMS, encodeParam, serialiseItems } from '../query.js';
@@ -35,6 +35,10 @@ export { webSite } from './components.js';
 
 /** Lists shown under "Start here". */
 const START_HERE = 8;
+/** Categories shown under "Popular topics": the ones with the most lists. */
+const POPULAR = 6;
+/** The category for what fits nowhere else: not a topic. */
+const CATCH_ALL = 'miscellaneous';
 /** Items named by the most lists, as rows. */
 const MOST_NAMED = 8;
 
@@ -51,7 +55,7 @@ export async function homePage(ctx: Ctx, db: Db): Promise<ViewResult> {
   const c = ctx.meta.counts;
   const lists = c.lists ?? 0;
   const top = await db.itemsByIds(Array.from({ length: MOST_NAMED }, (_, i) => i + 1));
-  const h1 = loc.plural(m.home.h1, lists);
+  const h1 = m.home.h1;
   // ctx.lists is in the order of stars.
   const start = ctx.lists.filter((l) => l.status !== 'unparsed').slice(0, START_HERE);
   /** The three lists of a category with the most stars, named under it when it is folded. */
@@ -60,15 +64,22 @@ export async function homePage(ctx: Ctx, db: Db): Promise<ViewResult> {
   const langs = ctx.meta.top.langs.map(
     ([slug, label, n]) => html`<li><a href="${loc.href(`/items?lang=${encodeParam(slug)}`)}"><span translate="no">${label}</span> <span class="n">${loc.n(n)}</span></a></li>`,
   );
+  const topics = [...ctx.categories]
+    .filter((cat) => cat.slug !== CATCH_ALL && cat.listCount > 0)
+    .sort((a, b) => b.listCount - a.listCount)
+    .slice(0, POPULAR)
+    .map((cat) => html`<li><a href="${loc.href(`/lists?category=${cat.slug}`)}">${categoryName(loc, cat)} <span class="n">${loc.n(cat.listCount)}</span></a></li>`);
   const twoOrMore = { ...EMPTY_ITEMS, in: 2 };
   const summary = homeSummary(ctx);
-  const head = { route: 'home' as const, title: h1, headTitle: loc.plural(m.meta.home.title, lists, { site: ctx.siteName }), canonical: '/' };
+  const head = { route: 'home' as const, title: h1, headTitle: loc.t(m.meta.home.title, { site: ctx.siteName }), canonical: '/' };
   const main = html`<div class="home">
 <header class="hero">
 <h1>${h1}</h1>
 <p class="lede">${summary.html}</p>
 ${searchBox(loc, null)}
 </header>
+${topics.length > 0 ? html`<h2 class="label">${m.home.popularTopics}</h2>
+<ul class="run topics-run">${topics}</ul>` : ''}
 ${langs.length > 0 ? html`<h2 class="label">${m.home.browseByLanguage}</h2>
 <ul class="run langs-run">${langs}<li>${link(loc, '/items', m.home.allProjects, { cls: 'all' })}</li></ul>` : ''}
 <h2>${m.home.startHere}</h2>

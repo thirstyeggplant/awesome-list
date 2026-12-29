@@ -158,8 +158,10 @@ export const id: Messages = {
     markdown: 'Markdown',
   },
   home: {
-    /** The page's heading: the same words as its title, without the site's name. */
-    h1: p({ other: '{n} awesome list beserta seluruh isinya' }),
+    /** The page's heading: what the site is for, in plain words. */
+    h1: 'Temukan alat dan sumber daya gratis terbaik untuk topik apa pun',
+    /** A heading over the categories with the most lists, as links. */
+    popularTopics: 'Topik populer',
     mostNamed: 'Paling banyak disebut daftar',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: 'Jelajahi menurut bahasa',
@@ -317,7 +319,7 @@ export const id: Messages = {
    */
   sum: {
     /** The home page. {lists} and {items} are count plurals ("671 lists"), {date} a date. */
-    home: '{site} adalah indeks {lists} dari GitHub dan {items} yang mereka sebut. Situs ini menampilkan nama, bagian, tautan, dan fakta dari GitHub, tidak pernah deskripsi milik daftar itu sendiri. Data per {date}; dibaca ulang setiap malam.',
+    home: 'Cari di antara {items} yang direkomendasikan orang: proyek, aplikasi, dan panduan yang dikumpulkan dari {lists} yang dirawat manual di GitHub. {site} gratis dan dibaca ulang setiap malam; data per {date}.',
     /** A category of /lists: {category} is its name, {names} three list names. */
     category: p({ other: 'Ada {n} awesome list dalam kategori {category}. Yang bintangnya terbanyak adalah {names}.' }),
     /** After a summary: {date} is a date. */
@@ -386,10 +388,11 @@ export const id: Messages = {
   meta: {
     /** Aim at 60 characters or fewer (30 for Chinese, Japanese, Korean). Descriptions: 70 to 160 (80). */
     home: {
-      title: p({ other: '{site}: {n} awesome list beserta seluruh isinya' }),
+      /** {site} is the site's name. */
+      title: 'Alat dan sumber daya gratis terbaik untuk topik apa pun | {site}',
       /** {n} is the number of lists; {items} the number of projects, already formatted. */
       description: p({
-        other: 'Indeks {n} awesome list dan {items} proyek yang disebutnya, menurut kategori, bahasa, lisensi, dan topik.',
+        other: 'Cari {items} proyek, aplikasi, dan panduan gratis dan sumber terbuka dari {n} daftar pilihan di GitHub. Jelajahi menurut topik, bahasa, atau popularitas.',
       }),
     },
     lists: {

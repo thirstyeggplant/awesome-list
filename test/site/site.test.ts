@@ -150,7 +150,7 @@ describe('routes', () => {
     expect(ctx.meta.top.langs.map(([slug]) => slug)).toEqual(['go', 'cplusplus', 'rust']);
     expect(page).toMatch(/<ul class="run langs-run"><li><a href="\/items\?lang=go"><span translate="no">Go<\/span> <span class="n">\d+<\/span><\/a><\/li>/);
     const h2 = [...page.matchAll(/<h2[^>]*>([^<]*)</g)].map((x) => x[1]);
-    expect(h2).toEqual(['Browse by language', 'Start here', 'Named by the most lists', 'All lists by category']);
+    expect(h2).toEqual(['Popular topics', 'Browse by language', 'Start here', 'Named by the most lists', 'All lists by category']);
     // Every category is folded, at every width, and its lists are one run of names.
     expect([...page.matchAll(/<details class="category" id="/g)]).toHaveLength(ctx.categories.length);
     expect(page).not.toContain('<details class="category" id="tools" open');

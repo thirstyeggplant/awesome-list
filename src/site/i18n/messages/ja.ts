@@ -158,8 +158,10 @@ export const ja: Messages = {
     markdown: 'Markdown',
   },
   home: {
-    /** The page's heading: the same words as its title, without the site's name. */
-    h1: p({ other: '{n}件のawesomeリストとその中身すべて' }),
+    /** The page's heading: what the site is for, in plain words. */
+    h1: 'あらゆるテーマの優れた無料ツールとリソースを探す',
+    /** A heading over the categories with the most lists, as links. */
+    popularTopics: '人気のテーマ',
     mostNamed: '最も多くのリストに掲載',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: '言語で探す',
@@ -317,7 +319,7 @@ export const ja: Messages = {
    */
   sum: {
     /** The home page. {lists} and {items} are count plurals ("671 lists"), {date} a date. */
-    home: '{site}は、GitHubにある{lists}と、そこに掲載された{items}の索引です。名前、セクション、リンク、GitHubの情報を表示し、リスト自身の説明文は表示しません。データは{date}時点のもので、毎晩読み直しています。',
+    home: '人々がすすめる{items}を検索できます。GitHubで手作業で管理されている{lists}から集めたプロジェクト、アプリ、ガイドです。{site}は無料で、毎晩読み直しています。データは{date}時点のものです。',
     /** A category of /lists: {category} is its name, {names} three list names. */
     category: p({ other: 'カテゴリ「{category}」には{n}件のawesomeリストがあります。スターが最も多いのは{names}です。' }),
     /** After a summary: {date} is a date. */
@@ -386,10 +388,11 @@ export const ja: Messages = {
   meta: {
     /** Aim at 60 characters or fewer (30 for Chinese, Japanese, Korean). Descriptions: 70 to 160 (80). */
     home: {
-      title: p({ other: '{site}: {n}件のawesomeリストとその中身' }),
+      /** {site} is the site's name. */
+      title: 'あらゆるテーマの優れた無料ツールとリソース | {site}',
       /** {n} is the number of lists; {items} the number of projects, already formatted. */
       description: p({
-        other: '{n}件のawesomeリストと、そこに掲載された{items}件のプロジェクトをカテゴリ、言語、ライセンス、トピック別に索引化。',
+        other: '{n}件の厳選されたGitHubリストから集めた、無料・オープンソースのプロジェクト、アプリ、ガイド{items}件を検索。テーマ、言語、人気順で探せます。',
       }),
     },
     lists: {

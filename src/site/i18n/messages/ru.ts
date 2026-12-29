@@ -157,13 +157,10 @@ export const ru: Messages = {
     markdown: 'Markdown',
   },
   home: {
-    /** The page's heading: the same words as its title, without the site's name. */
-    h1: p({
-      one: '{n} awesome-список и всё, что в нём',
-      few: '{n} awesome-списка и всё, что в них',
-      many: '{n} awesome-списков и всё, что в них',
-      other: '{n} awesome-списка и всё, что в них',
-    }),
+    /** The page's heading: what the site is for, in plain words. */
+    h1: 'Лучшие бесплатные инструменты и ресурсы по любой теме',
+    /** A heading over the categories with the most lists, as links. */
+    popularTopics: 'Популярные темы',
     mostNamed: 'Чаще всего в списках',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: 'По языкам',
@@ -321,7 +318,7 @@ export const ru: Messages = {
    */
   sum: {
     /** The home page. {lists} and {items} are count plurals ("671 lists"), {date} a date. */
-    home: '{site} — это индекс: {lists} с GitHub и {items}, которые в них названы. Здесь показаны названия, разделы, ссылки и данные GitHub, но никогда не собственные описания списков. Данные на {date}; они перечитываются каждую ночь.',
+    home: 'Ищите среди того, что советуют люди: {items} — проекты, приложения и руководства, собранные из списков на GitHub ({lists}), которые ведут вручную. {site} бесплатен и перечитывается каждую ночь; данные на {date}.',
     /** A category of /lists: {category} is its name, {names} three list names. */
     category: p({ one: 'В категории {category} {n} awesome-список: {names}.', few: 'В категории {category} {n} awesome-списка. Больше всего звёзд у {names}.', many: 'В категории {category} {n} awesome-списков. Больше всего звёзд у {names}.', other: 'В категории {category} {n} awesome-списка. Больше всего звёзд у {names}.' }),
     /** After a summary: {date} is a date. */
@@ -390,18 +387,14 @@ export const ru: Messages = {
   meta: {
     /** Aim at 60 characters or fewer (30 for Chinese, Japanese, Korean). Descriptions: 70 to 160 (80). */
     home: {
-      title: p({
-        one: '{site}: {n} awesome-список и всё, что в нём',
-        few: '{site}: {n} awesome-списка и всё, что в них',
-        many: '{site}: {n} awesome-списков и всё, что в них',
-        other: '{site}: {n} awesome-списка и всё, что в них',
-      }),
+      /** {site} is the site's name. */
+      title: 'Лучшие бесплатные инструменты и ресурсы по любой теме | {site}',
       /** {n} is the number of lists; {items} the number of projects, already formatted. */
       description: p({
-        one: 'Индекс {n} awesome-списка и упомянутых в нём проектов ({items}) по категориям, языкам, лицензиям и темам.',
-        few: 'Индекс {n} awesome-списков и упомянутых в них проектов ({items}) по категориям, языкам, лицензиям и темам.',
-        many: 'Индекс {n} awesome-списков и упомянутых в них проектов ({items}) по категориям, языкам, лицензиям и темам.',
-        other: 'Индекс {n} awesome-списка и упомянутых в них проектов ({items}) по категориям, языкам, лицензиям и темам.',
+        one: 'Поиск по {items} бесплатным и открытым проектам, приложениям и руководствам из отобранных вручную списков GitHub ({n}). По теме, языку или популярности.',
+        few: 'Поиск по {items} бесплатным и открытым проектам, приложениям и руководствам из отобранных вручную списков GitHub ({n}). По теме, языку или популярности.',
+        many: 'Поиск по {items} бесплатным и открытым проектам, приложениям и руководствам из отобранных вручную списков GitHub ({n}). По теме, языку или популярности.',
+        other: 'Поиск по {items} бесплатным и открытым проектам, приложениям и руководствам из отобранных вручную списков GitHub ({n}). По теме, языку или популярности.',
       }),
     },
     lists: {

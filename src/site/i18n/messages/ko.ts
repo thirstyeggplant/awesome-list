@@ -158,8 +158,10 @@ export const ko: Messages = {
     markdown: 'Markdown',
   },
   home: {
-    /** The page's heading: the same words as its title, without the site's name. */
-    h1: p({ other: 'awesome list {n}개와 그 안의 모든 것' }),
+    /** The page's heading: what the site is for, in plain words. */
+    h1: '모든 주제의 좋은 무료 도구와 자료를 찾아보세요',
+    /** A heading over the categories with the most lists, as links. */
+    popularTopics: '인기 주제',
     mostNamed: '가장 많은 목록에 실린 항목',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: '언어별로 보기',
@@ -317,7 +319,7 @@ export const ko: Messages = {
    */
   sum: {
     /** The home page. {lists} and {items} are count plurals ("671 lists"), {date} a date. */
-    home: '{site}은(는) GitHub에 있는 {lists}과(와) 거기에 실린 {items}의 색인이에요. 이름, 섹션, 링크, GitHub의 정보를 보여 주며, 목록 자체의 설명은 보여 주지 않아요. 데이터는 {date} 기준이며 매일 밤 다시 읽어요.',
+    home: '사람들이 추천하는 {items}을(를) 검색해 보세요. GitHub에서 직접 관리하는 {lists}에서 모은 프로젝트, 앱, 가이드예요. {site}은(는) 무료이며 매일 밤 다시 읽어요. 데이터는 {date} 기준이에요.',
     /** A category of /lists: {category} is its name, {names} three list names. */
     category: p({ other: '{category} 분류에는 awesome list {n}개가 있어요. 스타가 가장 많은 목록은 {names}예요.' }),
     /** After a summary: {date} is a date. */
@@ -386,10 +388,11 @@ export const ko: Messages = {
   meta: {
     /** Aim at 60 characters or fewer (30 for Chinese, Japanese, Korean). Descriptions: 70 to 160 (80). */
     home: {
-      title: p({ other: '{site}: awesome list {n}개와 그 모든 것' }),
+      /** {site} is the site's name. */
+      title: '모든 주제의 좋은 무료 도구와 자료 | {site}',
       /** {n} is the number of lists; {items} the number of projects, already formatted. */
       description: p({
-        other: 'awesome list {n}개와 거기 실린 프로젝트 {items}개를 카테고리, 언어, 라이선스, 토픽별로 정리한 색인.',
+        other: '엄선된 GitHub 목록 {n}개에서 모은 무료 오픈 소스 프로젝트, 앱, 가이드 {items}개를 검색하세요. 주제, 언어, 인기순으로 볼 수 있어요.',
       }),
     },
     lists: {
