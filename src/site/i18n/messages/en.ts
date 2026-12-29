@@ -167,8 +167,10 @@ export const en = {
     markdown: 'Markdown',
   },
   home: {
-    /** The page's heading: the same words as its title, without the site's name. */
-    h1: p({ one: '{n} awesome list and everything in it', other: '{n} awesome lists and everything in them' }),
+    /** The page's heading: what the site is for, in plain words. */
+    h1: 'Find the best free tools and resources for any topic',
+    /** A heading over the categories with the most lists, as links. */
+    popularTopics: 'Popular topics',
     mostNamed: 'Named by the most lists',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: 'Browse by language',
@@ -326,7 +328,7 @@ export const en = {
    */
   sum: {
     /** The home page. {lists} and {items} are count plurals ("671 lists"), {date} a date. */
-    home: '{site} is an index of {lists} from GitHub and the {items} they name. It shows names, sections, links and facts from GitHub, never the lists’ own descriptions. Data as of {date}; it is read again every night.',
+    home: 'Search {items} that people recommend: projects, apps and guides gathered from {lists} kept by hand on GitHub. {site} is free to use and is read again every night; data as of {date}.',
     /** A category of /lists: {category} is its name, {names} three list names. */
     category: p({ one: '{n} awesome list is in the category {category}: {names}.', other: '{n} awesome lists are in the category {category}. The ones with the most stars are {names}.' }),
     /** After a summary: {date} is a date. */
@@ -395,11 +397,12 @@ export const en = {
   meta: {
     /** Aim at 60 characters or fewer (30 for Chinese, Japanese, Korean). Descriptions: 70 to 160 (80). */
     home: {
-      title: p({ one: '{site}: {n} awesome list and everything in it', other: '{site}: {n} awesome lists and everything in them' }),
+      /** {site} is the site's name. */
+      title: 'Best free tools and resources for any topic | {site}',
       /** {n} is the number of lists; {items} the number of projects, already formatted. */
       description: p({
-        one: 'An index of {n} awesome list and the {items} projects it names, by category, language, licence and topic.',
-        other: 'An index of {n} awesome lists and the {items} projects they name, by category, language, licence and topic.',
+        one: 'Search {items} free and open source projects, apps and guides from {n} hand-picked GitHub list. Browse by topic, language or popularity.',
+        other: 'Search {items} free and open source projects, apps and guides from {n} hand-picked GitHub lists. Browse by topic, language or popularity.',
       }),
     },
     lists: {

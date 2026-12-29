@@ -158,8 +158,10 @@ export const de: Messages = {
     markdown: 'Markdown',
   },
   home: {
-    /** The page's heading: the same words as its title, without the site's name. */
-    h1: p({ one: '{n} awesome Liste und alles darin', other: '{n} awesome Listen und alles darin' }),
+    /** The page's heading: what the site is for, in plain words. */
+    h1: 'Die besten kostenlosen Tools und Ressourcen zu jedem Thema finden',
+    /** A heading over the categories with the most lists, as links. */
+    popularTopics: 'Beliebte Themen',
     mostNamed: 'Von den meisten Listen genannt',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: 'Nach Sprache stöbern',
@@ -317,7 +319,7 @@ export const de: Messages = {
    */
   sum: {
     /** The home page. {lists} and {items} are count plurals ("671 lists"), {date} a date. */
-    home: '{site} ist ein Verzeichnis von {lists} auf GitHub und den {items}, die sie nennen. Es zeigt Namen, Abschnitte, Links und Fakten von GitHub, nie die Beschreibungen der Listen selbst. Stand der Daten: {date}; sie werden jede Nacht neu gelesen.',
+    home: 'Durchsuche {items}, die Menschen empfehlen: Projekte, Apps und Anleitungen aus {lists}, die auf GitHub von Hand gepflegt werden. {site} ist kostenlos und wird jede Nacht neu gelesen; Stand der Daten: {date}.',
     /** A category of /lists: {category} is its name, {names} three list names. */
     category: p({ one: 'In der Kategorie {category} ist {n} awesome Liste: {names}.', other: 'In der Kategorie {category} sind {n} awesome Listen. Die mit den meisten Sternen sind {names}.' }),
     /** After a summary: {date} is a date. */
@@ -386,11 +388,12 @@ export const de: Messages = {
   meta: {
     /** Aim at 60 characters or fewer (30 for Chinese, Japanese, Korean). Descriptions: 70 to 160 (80). */
     home: {
-      title: p({ one: '{site}: {n} awesome Liste und alles darin', other: '{site}: {n} awesome Listen und alles darin' }),
+      /** {site} is the site's name. */
+      title: 'Die besten kostenlosen Tools und Ressourcen zu jedem Thema | {site}',
       /** {n} is the number of lists; {items} the number of projects, already formatted. */
       description: p({
-        one: 'Ein Verzeichnis von {n} awesome Liste und den {items} Projekten darin, nach Kategorie, Sprache, Lizenz und Thema.',
-        other: 'Ein Verzeichnis von {n} awesome Listen und den {items} Projekten darin, nach Kategorie, Sprache, Lizenz und Thema.',
+        one: 'Durchsuche {items} kostenlose und quelloffene Projekte, Apps und Anleitungen aus {n} handverlesener GitHub-Liste. Nach Thema, Sprache oder Beliebtheit.',
+        other: 'Durchsuche {items} kostenlose und quelloffene Projekte, Apps und Anleitungen aus {n} handverlesenen GitHub-Listen. Nach Thema, Sprache oder Beliebtheit.',
       }),
     },
     lists: {

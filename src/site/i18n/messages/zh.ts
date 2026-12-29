@@ -158,8 +158,10 @@ export const zh: Messages = {
     markdown: 'Markdown',
   },
   home: {
-    /** The page's heading: the same words as its title, without the site's name. */
-    h1: p({ other: '{n} 个 awesome 清单及其全部内容' }),
+    /** The page's heading: what the site is for, in plain words. */
+    h1: '查找任何主题的最佳免费工具和资源',
+    /** A heading over the categories with the most lists, as links. */
+    popularTopics: '热门主题',
     mostNamed: '被最多清单收录',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: '按语言浏览',
@@ -317,7 +319,7 @@ export const zh: Messages = {
    */
   sum: {
     /** The home page. {lists} and {items} are count plurals ("671 lists"), {date} a date. */
-    home: '{site} 是一个索引，收录 GitHub 上的 {lists}，以及其中收录的 {items}。它展示名称、章节、链接和来自 GitHub 的客观数据，从不展示清单自己的描述。数据截至 {date}，每晚重新读取。',
+    home: '搜索大家推荐的 {items}：来自 GitHub 上人工维护的 {lists} 的项目、应用和指南。{site} 免费使用，每晚重新读取；数据截至 {date}。',
     /** A category of /lists: {category} is its name, {names} three list names. */
     category: p({ other: '分类「{category}」中有 {n} 个 awesome 清单。星标最多的是 {names}。' }),
     /** After a summary: {date} is a date. */
@@ -386,10 +388,11 @@ export const zh: Messages = {
   meta: {
     /** Aim at 60 characters or fewer (30 for Chinese, Japanese, Korean). Descriptions: 70 to 160 (80). */
     home: {
-      title: p({ other: '{site}：{n} 个 awesome 清单全收录' }),
+      /** {site} is the site's name. */
+      title: '任何主题的最佳免费工具和资源 | {site}',
       /** {n} is the number of lists; {items} the number of projects, already formatted. */
       description: p({
-        other: '{n} 个 awesome 清单及其收录的 {items} 个项目的索引，可按类别、语言、许可证和主题浏览。',
+        other: '搜索来自 {n} 个精选 GitHub 清单的 {items} 个免费开源项目、应用和指南，可按主题、语言或热门程度浏览。',
       }),
     },
     lists: {

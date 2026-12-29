@@ -360,7 +360,7 @@ describe('the head (test 16)', () => {
 
   it('titles the pages as the table says', async () => {
     const title = async (p: string): Promise<string> => decode(/<title>([^<]*)<\/title>/.exec((await get(p)).body)?.[1] ?? '');
-    expect(await title('/')).toBe('Shelf: 5 awesome lists and everything in them');
+    expect(await title('/')).toBe('Best free tools and resources for any topic | Shelf');
     expect(await title('/lists')).toBe('All 5 awesome lists · Shelf');
     expect(await title('/lists?category=tools')).toBe('Tools: 3 awesome lists · Shelf');
     expect(await title('/lists/alpha/awesome-widgets')).toMatch(/^Widgets \(awesome-widgets\): awesome list of \d+ items · Shelf$/);
@@ -374,7 +374,7 @@ describe('the head (test 16)', () => {
     expect(await title('/gh/own1/proj1')).toBe('own1/proj1: in the Gadgets awesome list · Shelf');
     const one = /<meta name="description" content="([^"]*)">/.exec((await get('/gh/own1/proj1')).body)?.[1] ?? '';
     expect(decode(one)).toMatch(/^proj1 is a .*repository by own1 on GitHub.*\. One awesome list names it: Gadgets \(under Group 1\)\.( Alongside proj\d+, proj\d+, proj\d+\.)?$/);
-    expect((await get('/')).body).toContain('<h1>5 awesome lists and everything in them</h1>');
+    expect((await get('/')).body).toContain('<h1>Find the best free tools and resources for any topic</h1>');
     expect((await get('/lists/beta/awesome-gadgets')).body).toContain('More in Tools');
     // The lists most like a list: in its head, and as cards after its entries.
     const widgets = (await get('/lists/alpha/awesome-widgets')).body;

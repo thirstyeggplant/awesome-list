@@ -158,8 +158,10 @@ export const pt: Messages = {
     markdown: 'Markdown',
   },
   home: {
-    /** The page's heading: the same words as its title, without the site's name. */
-    h1: p({ one: '{n} awesome list e tudo o que há nela', many: '{n} de awesome lists e tudo o que há nelas', other: '{n} awesome lists e tudo o que há nelas' }),
+    /** The page's heading: what the site is for, in plain words. */
+    h1: 'Encontre as melhores ferramentas e recursos gratuitos sobre qualquer assunto',
+    /** A heading over the categories with the most lists, as links. */
+    popularTopics: 'Assuntos populares',
     mostNamed: 'Citados por mais listas',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: 'Explorar por linguagem',
@@ -317,7 +319,7 @@ export const pt: Messages = {
    */
   sum: {
     /** The home page. {lists} and {items} are count plurals ("671 lists"), {date} a date. */
-    home: '{site} é um índice de {lists} do GitHub e dos {items} que elas citam. Mostra nomes, seções, links e dados do GitHub, nunca as descrições das próprias listas. Dados de {date}; lidos de novo toda noite.',
+    home: 'Pesquise {items} que as pessoas recomendam: projetos, aplicativos e guias reunidos de {lists} mantidas à mão no GitHub. {site} é gratuito e é lido de novo toda noite; dados de {date}.',
     /** A category of /lists: {category} is its name, {names} three list names. */
     category: p({ one: 'A categoria {category} tem {n} awesome list: {names}.', many: 'A categoria {category} tem {n} de awesome lists. As com mais estrelas são {names}.', other: 'A categoria {category} tem {n} awesome lists. As com mais estrelas são {names}.' }),
     /** After a summary: {date} is a date. */
@@ -386,12 +388,13 @@ export const pt: Messages = {
   meta: {
     /** Aim at 60 characters or fewer (30 for Chinese, Japanese, Korean). Descriptions: 70 to 160 (80). */
     home: {
-      title: p({ one: '{site}: {n} awesome list e tudo o que há nela', many: '{site}: {n} de awesome lists e tudo o que há nelas', other: '{site}: {n} awesome lists e tudo o que há nelas' }),
+      /** {site} is the site's name. */
+      title: 'As melhores ferramentas e recursos gratuitos de qualquer assunto | {site}',
       /** {n} is the number of lists; {items} the number of projects, already formatted. */
       description: p({
-        one: 'Índice de {n} awesome list e dos {items} projetos que ela cita, por categoria, linguagem, licença e tópico.',
-        many: 'Índice de {n} de awesome lists e dos {items} projetos que elas citam, por categoria, linguagem, licença e tópico.',
-        other: 'Índice de {n} awesome lists e dos {items} projetos que elas citam, por categoria, linguagem, licença e tópico.',
+        one: 'Pesquise {items} projetos, aplicativos e guias gratuitos e de código aberto de {n} lista do GitHub feita à mão. Por assunto, linguagem ou popularidade.',
+        many: 'Pesquise {items} projetos, aplicativos e guias gratuitos e de código aberto de {n} de listas do GitHub feitas à mão. Por assunto, linguagem ou popularidade.',
+        other: 'Pesquise {items} projetos, aplicativos e guias gratuitos e de código aberto de {n} listas do GitHub feitas à mão. Por assunto, linguagem ou popularidade.',
       }),
     },
     lists: {
