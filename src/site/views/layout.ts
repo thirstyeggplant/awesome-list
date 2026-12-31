@@ -5,6 +5,7 @@ import { alternates, indexedIn, type Indexing, type Route } from '../i18n/indexi
 import { LOCALES, LOCALE_INFO, localePath } from '../i18n/locales.js';
 import { en } from '../i18n/messages/en.js';
 import { MESSAGES } from '../i18n/messages/index.js';
+import { categoryName, popularCategories } from './components.js';
 import type { Ctx } from './context.js';
 
 export interface Page {
@@ -161,6 +162,7 @@ ${page.route === 'home' || page.route === 'search' ? '' : html`<form class="top-
 <p>${loc.h(m.site.footer, { site: ctx.siteName }, { 1: (t) => html`<a href="${loc.href('/about')}#leave-out">${t}</a>` })}</p>
 <p>${loc.h(m.site.aubergine, { site: ctx.siteName }, { 1: (t) => html`<a href="${AUBERGINE}" translate="no">${t}</a>` })}</p></div>
 <div class="foot-links"><ul class="foot-nav"><li><a href="${loc.href('/lists')}">${m.nav.lists}</a></li><li><a href="${loc.href('/items')}">${m.nav.items}</a></li><li><a href="${loc.href('/about')}">${m.nav.about}</a></li></ul>
+<ul class="foot-nav">${popularCategories(ctx, 6).map((c) => html`<li><a href="${loc.href(`/lists?category=${c.slug}`)}">${categoryName(loc, c)}</a></li>`)}</ul>
 ${switcher(ctx)}</div>
 </div></footer>
 <dialog id="quick" aria-label="${m.quick.label}" data-lists="${m.quick.lists}" data-items="${m.quick.items}" data-tags="${m.quick.tags}" data-n-lists="${JSON.stringify(m.count.lists)}" data-n-items="${JSON.stringify(m.count.items)}"><form method="get" action="${loc.href('/search')}" class="quick-form">

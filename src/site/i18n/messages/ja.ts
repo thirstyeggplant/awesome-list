@@ -162,6 +162,8 @@ export const ja: Messages = {
     h1: 'あらゆるテーマの優れた無料ツールとリソースを探す',
     /** A heading over the categories with the most lists, as links. */
     popularTopics: '人気のテーマ',
+    /** Before a few names offered as searches, under the home page's search box. */
+    tryThese: '例',
     mostNamed: '最も多くのリストに掲載',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: '言語で探す',

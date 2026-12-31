@@ -161,6 +161,8 @@ export const ru: Messages = {
     h1: 'Лучшие бесплатные инструменты и ресурсы по любой теме',
     /** A heading over the categories with the most lists, as links. */
     popularTopics: 'Популярные темы',
+    /** Before a few names offered as searches, under the home page's search box. */
+    tryThese: 'Например',
     mostNamed: 'Чаще всего в списках',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: 'По языкам',

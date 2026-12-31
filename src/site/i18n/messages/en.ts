@@ -171,6 +171,8 @@ export const en = {
     h1: 'Find the best free tools and resources for any topic',
     /** A heading over the categories with the most lists, as links. */
     popularTopics: 'Popular topics',
+    /** Before a few names offered as searches, under the home page's search box. */
+    tryThese: 'Try',
     mostNamed: 'Named by the most lists',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: 'Browse by language',
