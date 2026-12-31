@@ -162,6 +162,8 @@ export const pt: Messages = {
     h1: 'Encontre as melhores ferramentas e recursos gratuitos sobre qualquer assunto',
     /** A heading over the categories with the most lists, as links. */
     popularTopics: 'Assuntos populares',
+    /** Before a few names offered as searches, under the home page's search box. */
+    tryThese: 'Experimente',
     mostNamed: 'Citados por mais listas',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: 'Explorar por linguagem',

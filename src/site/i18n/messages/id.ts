@@ -162,6 +162,8 @@ export const id: Messages = {
     h1: 'Temukan alat dan sumber daya gratis terbaik untuk topik apa pun',
     /** A heading over the categories with the most lists, as links. */
     popularTopics: 'Topik populer',
+    /** Before a few names offered as searches, under the home page's search box. */
+    tryThese: 'Coba',
     mostNamed: 'Paling banyak disebut daftar',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: 'Jelajahi menurut bahasa',

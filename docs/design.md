@@ -6,12 +6,12 @@ The design of the site's pages: what it is for, the tokens, and how each page ty
 
 A catalogue that is read: 671 lists, 116,162 names, almost every word a link. So:
 
-- **One reading column.** Every page is one column of 44rem (`--page`), centred. The header's bar and the footer's inner box are the same width, so the brand, the `h1` and the first letter of every entry share one left edge on every page. Nothing sits beside the text: no sidebar, no facts column, no grid of cards, no column of numbers.
+- **One reading column.** Every page is one column of 44rem (`--page`), centred. The header's bar and the footer's inner box are the same width, so the brand, the `h1` and the first letter of every entry share one left edge on every page. Nothing sits beside the text: no sidebar, no facts column, no column of numbers. The home page alone lays two things out as a grid inside the column: its topics and its first lists ("Since 2026-12-30", below).
 - **A project is a line of text, not a row of cells.** Its name, then what is known, in reading order, joined by middle dots. It wraps like text; nothing is right-aligned, and every value says what it is ("★ 4,795", "in 2 lists", "updated 2022"), so there are no column headers.
 - **Facts are a sentence, then a definition list.** Every page opens under its `h1` with sentences made of its own data (`docs/site.md`, "Summary sentences"); the facts follow as label-beside-value lines in the column.
 - **A rail is marginalia.** Filters and contents hang in the left margin, outside the column, only when the window has room (76rem and wider); below that they are a drawer opened by a button. The column is the same width either way.
 - **Quiet links.** Names in entries and runs are ink; the accent is for the current thing, hover and focus. Links inside a sentence are underlined in a faint rule.
-- **Calm.** Paper and ink, one green, hairlines. No shadows but the dialog's and the drawer's dim, no gradients, no motion but a colour fading in 120 ms.
+- **Calm.** Paper and ink, one green, hairlines; the home page's head is a band of the soft green, and a language has a dot of its own colour. No shadows but the dialog's and the drawer's dim, no gradients, no motion but a colour fading in 120 ms.
 
 ## Palette
 
@@ -127,3 +127,17 @@ Measured on 2026-11-27 with `pnpm serve` on the same data, before (main at `c889
 | `site.css` | 35,510 bytes, 7.5 KB Brotli | 24,439 bytes, 5.6 KB Brotli |
 
 (Elements counted as start tags in the HTML.) The list page meets its byte and element targets; its Brotli size falls less than its raw size, since the cells it lost were repetitive. The stylesheet is just over the 24 KB aimed at and under the test's cap of 26,000 bytes. No font, no image but the icons, no new script or request.
+
+## Since 2026-12-30
+
+The owner asked for a page that is better to look at. What changed, and where it departs from the rules above:
+
+- **The home page's head** (`.hero`) is centred on a band of `--accent-soft` as wide as the window (a `box-shadow` spread, clipped to the band's height), with a larger `h1`. Under the search box, "Try" and the names of the four lists with the most stars as chips that search for them.
+- **Popular topics** (`ul.tiles`) are a grid of three (two on a phone): a sign drawn in lines in the accent (`SIGNS` in `home.ts`, by the category's slug, with one sign for a category that has none), the category's name, how many lists.
+- **Start here** is a grid of two cards (`ol.entries.lists.cards`; one column on a phone): the same list entry in a box of `--surface` with a hairline that turns to the accent when pointed at.
+- **Pictures.** A list entry has its owner's picture (40px) before it everywhere; an entry has its owner's (20px) on the pages of a few dozen rows (home, `/items`, search, an owner, an item), never on a list's own page, where there are hundreds. `avatar` in `components.ts`: `https://github.com/{owner}.png`, loaded by the visitor's browser from GitHub when it scrolls into view (`loading="lazy"`), with no referrer; an empty box of the same size for a thing GitHub does not host. The picture is the last element of the `<li>` and is placed by the stylesheet, so the name stays the first thing in the markup. The security header allows images from `github.com` and `avatars.githubusercontent.com`.
+- **A language's dot** (`.lg`, `langDot`): a dot of the language's colour before its name in an entry's facts, for sixteen common languages; grey for the rest.
+- **The footer** has a third column: the six topics of the home page.
+- **Weight.** `site.css` is 27.6 KB; the test's cap is 30,000 bytes. A page with pictures makes one request to GitHub for each picture in view.
+
+Looked at on 2026-12-30 with `pnpm serve` in one browser: the home page in both themes and at a phone's width, `/lists`, `/items` and one list. Not looked at: an item, an owner, search, the other nine languages, right-to-left.

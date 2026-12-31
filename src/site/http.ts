@@ -23,11 +23,12 @@ export const TYPES = {
 } as const;
 
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
-  // Everything from the site itself, and Google Analytics: its script, where it reports to, and its pixel.
+  // Everything from the site itself, Google Analytics (its script, where it reports to, its pixel), and owners'
+  // pictures from GitHub (github.com/{owner}.png answers with a redirect to its picture host).
   'Content-Security-Policy':
     "default-src 'self'; script-src 'self' https://www.googletagmanager.com; " +
     "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; " +
-    "img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com",
+    "img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://github.com https://avatars.githubusercontent.com",
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   // HTTPS only, for a year, this host alone. A browser ignores it on a plain-http answer (RFC 6797, 8.1), so it

@@ -50,12 +50,38 @@ export function categoryName(loc: Loc, cat: CategoryRow): Html {
   return loc.shown(loc.category(cat));
 }
 
+/** The category for what fits nowhere else: not a topic. */
+const CATCH_ALL = 'miscellaneous';
+
+/** The categories with the most lists, as topics a visitor may start from. */
+export function popularCategories(ctx: Pick<Ctx, 'categories'>, n: number): CategoryRow[] {
+  return [...ctx.categories].filter((c) => c.slug !== CATCH_ALL && c.listCount > 0).sort((a, b) => b.listCount - a.listCount).slice(0, n);
+}
+
+const GITHUB_LOGIN = /^[A-Za-z0-9][A-Za-z0-9-]*$/;
+
+/**
+ * An owner's picture, loaded from GitHub by the visitor's browser when it scrolls into view; decoration, so it has
+ * no words. A box of the same size for an owner GitHub does not have.
+ */
+export function avatar(owner: string | null, size: number): Html {
+  if (owner === null || !GITHUB_LOGIN.test(owner)) return html`<i class="av"></i>`;
+  return html`<img class="av" src="https://github.com/${owner}.png?size=${String(size * 2)}" alt="" width="${String(size)}" height="${String(size)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+}
+
+/** A language's name after a dot of its colour (the stylesheet knows the common ones). */
+export function langDot(slug: string, label: string): Html {
+  return html`<span class="lg${/^[a-z0-9-]+$/.test(slug) ? ` lg-${slug}` : ''}">${label}</span>`;
+}
+
 export interface EntryOptions {
   /** The name to show, when the list names it otherwise. */
   name?: string;
   /** Up to three of its topics, as #slug. */
   topics?: boolean;
   child?: boolean;
+  /** The owner's picture before the name: on pages of a few dozen rows, never on a whole list. */
+  avatar?: boolean;
   extras?: readonly { text: string; url: string }[];
   /** A language left out because the page already says it (a list's main language). */
   hideLang?: string | null;
@@ -73,7 +99,7 @@ export function rowTopics(item: ItemRow): string[] {
 export function entryParts(loc: Loc, item: ItemRow, o: EntryOptions): Part[] {
   const parts: Part[] = [item.owner ?? item.host];
   if (item.tags.lang) {
-    if (item.tags.lang[0] !== o.hideLang) parts.push(item.tags.lang[1]);
+    if (item.tags.lang[0] !== o.hideLang) parts.push(langDot(item.tags.lang[0], item.tags.lang[1]));
   } else if (item.kind !== 'repo' && item.kind !== 'site') {
     parts.push((loc.m.kind as Record<string, string>)[item.kind] ?? item.kind);
   }
@@ -100,7 +126,7 @@ export function entry(loc: Loc, item: ItemRow, o: EntryOptions): Html {
     item.status === 'gone' ? html`<s>${name}</s>` : name
   }</a> <span class="m">${join(entryParts(loc, item, o), loc.m.common.dot)}${
     word === null ? '' : html` <b class="rot rot-${word}">${loc.m.status[word]}</b>`
-  }</span>${extras.length > 0 ? html` ${join(extras, ' ')}` : ''}</li>`;
+  }</span>${extras.length > 0 ? html` ${join(extras, ' ')}` : ''}${o.avatar ? avatar(item.host === 'github.com' ? item.owner : null, 20) : ''}</li>`;
 }
 
 /** The year of the data, from the data date. */
@@ -112,7 +138,7 @@ export function entries(ctx: Ctx, items: readonly ItemRow[], o: { topics?: boole
   const { loc } = ctx;
   if (items.length === 0) return html`<p class="empty">${loc.m.common.nothingHere}</p>`;
   const dataYear = dataYearOf(ctx);
-  return html`<ol class="entries">${items.map((it) => entry(loc, it, { topics: o.topics === true, dataYear }))}</ol>`;
+  return html`<ol class="entries">${items.map((it) => entry(loc, it, { topics: o.topics === true, avatar: true, dataYear }))}</ol>`;
 }
 
 export interface ListEntryOptions {
@@ -120,6 +146,8 @@ export interface ListEntryOptions {
   noCategory?: boolean;
   /** One more fact at the end of the line, such as how many projects a related list names too. */
   extra?: string;
+  /** Drawn as a grid of cards (the home page). */
+  cards?: boolean;
 }
 
 /** A list: its name in the serif, owner/repo, our summary, then one line of facts. */
@@ -139,12 +167,12 @@ export function listEntry(ctx: Ctx, list: ListRow, o: ListEntryOptions = {}): Ht
   const word = listRot(list, ctx.dataDay);
   return html`<li><a class="serif" href="${loc.href(`/lists/${list.slug}`)}" translate="no">${list.name}</a> <span class="m mono" translate="no">${list.slug}</span>${
     summary ? html`<p class="s"${summary.en ? html` lang="en"` : ''}>${summary.text}</p>` : ''
-  }<p class="m">${join(parts, loc.m.common.dot)}${word === null ? '' : html` <b class="rot rot-${word}">${loc.m.status[word]}</b>`}</p></li>`;
+  }<p class="m">${join(parts, loc.m.common.dot)}${word === null ? '' : html` <b class="rot rot-${word}">${loc.m.status[word]}</b>`}</p>${avatar(list.owner, 40)}</li>`;
 }
 
 export function listEntries(ctx: Ctx, lists: readonly ListRow[], o: ListEntryOptions = {}): Html {
   if (lists.length === 0) return html`<p class="empty">${ctx.loc.m.common.nothingHere}</p>`;
-  return html`<ol class="entries lists">${lists.map((l) => listEntry(ctx, l, o))}</ol>`;
+  return html`<ol class="entries lists${o.cards ? ' cards' : ''}">${lists.map((l) => listEntry(ctx, l, o))}</ol>`;
 }
 
 export function facts(pairs: readonly (readonly [string, Part])[]): Html {

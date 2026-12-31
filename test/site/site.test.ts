@@ -51,7 +51,7 @@ const cssPath = async (): Promise<string> => /href="(\/assets\/[0-9a-f]{10}\/sit
 
 /** The security header of every page: the site itself, and Google Analytics. */
 const CSP =
-  "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com";
+  "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://github.com https://avatars.githubusercontent.com";
 
 describe('routes', () => {
   it('answers 200 on every route', async () => {
@@ -130,7 +130,7 @@ describe('routes', () => {
     // The facts are plain text after the name, which is the only link; no chip, no link to the language.
     expect(rows).not.toContain('class="chip"');
     expect(rows).not.toContain('href="/items?lang=');
-    expect(rows).toMatch(/<li><a href="\/gh\/[^"]+" translate="no">[^<]+<\/a> <span class="m">[^<]+ · Go · ★ [\d,]+/);
+    expect(rows).toMatch(/<li><a href="\/gh\/[^"]+" translate="no">[^<]+<\/a> <span class="m">[^<]+ · <span class="lg lg-go">Go<\/span> · ★ [\d,]+/);
     expect(rows).toContain(' · in 2 lists');
     expect(rows).not.toContain('1 list<');
     // A list page has no header row and no chips; its main language is said once, not on every entry.

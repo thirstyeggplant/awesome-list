@@ -162,6 +162,8 @@ export const zh: Messages = {
     h1: '查找任何主题的最佳免费工具和资源',
     /** A heading over the categories with the most lists, as links. */
     popularTopics: '热门主题',
+    /** Before a few names offered as searches, under the home page's search box. */
+    tryThese: '试试',
     mostNamed: '被最多清单收录',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: '按语言浏览',

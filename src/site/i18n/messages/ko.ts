@@ -162,6 +162,8 @@ export const ko: Messages = {
     h1: '모든 주제의 좋은 무료 도구와 자료를 찾아보세요',
     /** A heading over the categories with the most lists, as links. */
     popularTopics: '인기 주제',
+    /** Before a few names offered as searches, under the home page's search box. */
+    tryThese: '예시',
     mostNamed: '가장 많은 목록에 실린 항목',
     /** The line of the most common languages under the counts, and the link after them to every project. */
     browseByLanguage: '언어별로 보기',
